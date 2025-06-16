@@ -1,7 +1,8 @@
+
 import { AppHeader } from "@/components/tki/Header";
-import { TKIResultsChart } from "@/components/tki/TKIResultsChart";
+import { TKIMatrixDisplay } from "@/components/tki/TKIMatrixDisplay"; // Changed import
 import { TKIInsightsDisplay } from "@/components/tki/TKIInsightsDisplay";
-import type { TKIScores, TKIProfileKey } from "@/lib/tki-definitions";
+import type { TKIScores } from "@/lib/tki-definitions";
 import { TKI_MODES } from "@/lib/tki-definitions";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -46,7 +47,7 @@ function ResultsContent({ searchParams }: ResultsPageProps) {
           Tempo para completar a avaliação: {duration} segundos.
         </p>
       )}
-      <TKIResultsChart scores={scores} />
+      <TKIMatrixDisplay scores={scores} /> {/* Changed component */}
       <TKIInsightsDisplay scores={scores} />
       <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-6">
           <Button asChild variant="outline">
