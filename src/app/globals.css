@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -108,5 +109,33 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+  body {
+    font-size: 10pt; /* Adjust base font size for print */
+  }
+  header, footer {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .card, .shadow-xl, .shadow-md {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important; /* Simple border for print */
+  }
+  button {
+    display: none !important; /* Hide all buttons by default, show specific if needed */
   }
 }

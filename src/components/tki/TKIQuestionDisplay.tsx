@@ -43,13 +43,15 @@ export function TKIQuestionDisplay({ question, questionNumber, totalQuestions, o
   return (
     <Card className="w-full max-w-2xl shadow-xl animate-fadeIn">
       <CardHeader>
-        <CardTitle className="font-headline text-2xl text-primary">Questão {questionNumber} de {totalQuestions}</CardTitle>
-        <CardDescription>{question.statement}</CardDescription>
+        <CardTitle className="font-headline text-lg text-foreground/80">Questão {questionNumber} de {totalQuestions}</CardTitle>
+        <CardDescription className="text-xl font-semibold text-primary pt-2 !mt-1">
+          {question.statement}
+        </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="space-y-6 pt-4">
-          <Label htmlFor={`q${question.id}-slider`} className="text-sm text-muted-foreground mb-2 block">
-            Com que frequência você se comporta dessa maneira?
+        <div className="space-y-4 pt-4">
+          <Label htmlFor={`q${question.id}-slider`} className="text-sm text-muted-foreground mb-2 block text-center">
+            Arraste o círculo e selecione sua resposta:
           </Label>
           <Slider
             id={`q${question.id}-slider`}

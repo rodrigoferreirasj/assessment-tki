@@ -1,10 +1,28 @@
+
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { AppHeader } from "@/components/tki/Header";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Lightbulb, Puzzle } from "lucide-react";
+import { UserDataModal } from '@/components/tki/UserDataModal';
 
 export default function WelcomePage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const router = useRouter();
+
+  const handleStartAssessment = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleModalSubmit = () => {
+    // The modal itself handles setting user data to context
+    router.push('/assessment');
+  };
+
   return (
     <>
       <AppHeader />
@@ -16,10 +34,8 @@ export default function WelcomePage() {
           <p className="text-lg md:text-xl text-foreground/80 mb-8">
             O Instrumento Thomas-Kilmann (TKI) ajuda você a entender suas tendências naturais ao enfrentar conflitos. Responda a uma série de perguntas e receba insights personalizados sobre seu perfil.
           </p>
-          <Button asChild size="lg" className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <Link href="/assessment">
-              Iniciar Avaliação <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
+          <Button onClick={handleStartAssessment} size="lg" className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+            Iniciar Avaliação <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </section>
 
@@ -54,12 +70,12 @@ export default function WelcomePage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Lightbulb className="h-6 w-6 text-accent" />
-                Insights com IA
+                Insights Detalhados
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-foreground/70">
-                Receba descrições e dicas geradas por IA para entender melhor seu estilo e como usá-lo de forma eficaz.
+                Receba descrições e dicas para entender melhor seu estilo e como usá-lo de forma eficaz.
               </p>
             </CardContent>
           </Card>
@@ -69,6 +85,11 @@ export default function WelcomePage() {
             <p className="mt-1">Baseado no Thomas-Kilmann Conflict Mode Instrument.</p>
         </footer>
       </main>
+      <UserDataModal 
+        isOpen={isModalOpen} 
+        onOpenChange={setIsModalOpen}
+        onFormSubmit={handleModalSubmit}
+      />
     </>
   );
 }
