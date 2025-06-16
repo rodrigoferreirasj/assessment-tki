@@ -69,27 +69,27 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento.
         </CardDescription>
       </CardHeader>
-      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[450px]">
-        <div className="relative" style={{ width: '480px', height: '380px' }}> {/* Outer container for axes and matrix */}
+      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[550px]"> {/* Increased min-height */}
+        <div className="relative" style={{ width: '480px', height: '550px' }}> {/* Outer container for axes and matrix, height increased */}
           
           {/* Assertiveness Axis Elements */}
-          <div className="absolute -left-12 top-[calc(150px/2)] -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none">ASSERTIVE</div>
-          <div className="absolute -left-12 bottom-[calc(150px/2)] translate-y-1/2 text-xs font-semibold text-muted-foreground select-none">UNASSERTIVE</div>
+          <div className="absolute -left-12 top-[75px] -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none">ASSERTIVE</div> {/* Aligned with center of top row boxes */}
+          <div className="absolute -left-12 top-[375px] -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none">UNASSERTIVE</div> {/* Aligned with center of bottom row boxes (300 + 150/2) */}
           <div className="absolute -left-20 top-1/2 -translate-y-1/2 transform -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
-          <div className="absolute left-0 top-0 h-[300px] w-0.5 bg-foreground"></div> {/* Vertical Axis Line */}
+          <div className="absolute left-0 top-0 h-[450px] w-0.5 bg-foreground"></div> {/* Vertical Axis Line, height increased */}
 
           {/* Cooperativeness Axis Elements */}
-          <div className="absolute -bottom-12 left-[calc(200px/2)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">UNCOOPERATIVE</div>
-          <div className="absolute -bottom-12 right-[calc(200px/2)] translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">COOPERATIVE</div>
+          <div className="absolute -bottom-12 left-[100px] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">UNCOOPERATIVE</div> {/* Centered under first column of boxes */}
+          <div className="absolute -bottom-12 right-[100px] translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">COOPERATIVE</div> {/* Centered under second column of boxes */}
           <div className="absolute -bottom-[68px] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
             COOPERATIVENESS
           </div>
-          <div className="absolute bottom-0 left-0 w-[400px] h-0.5 bg-foreground"></div> {/* Horizontal Axis Line */}
+          <div className="absolute bottom-0 left-0 w-[400px] h-0.5 bg-foreground"></div> {/* Horizontal Axis Line (relative to its new position) - This needs to be adjusted based on box container */}
           
-          {/* Matrix Content Area (400px width, 300px height) */}
-          <div className="absolute top-0 left-0 w-[400px] h-[300px]">
+          {/* Matrix Content Area (400px width, 450px height) */}
+          <div className="absolute top-0 left-0 w-[400px] h-[450px]"> {/* Height increased */}
             {/* Top Row */}
             <div className="absolute top-0 left-0">
               <ModeBox modeKey="competing" />
@@ -98,19 +98,21 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
               <ModeBox modeKey="collaborating" />
             </div>
 
-            {/* Bottom Row */}
-            <div className="absolute top-[150px] left-0">
-              <ModeBox modeKey="avoiding" />
-            </div>
-            <div className="absolute top-[150px] left-[200px]">
-              <ModeBox modeKey="accommodating" />
-            </div>
-            
-            {/* Center Box (Compromising) */}
-            <div className="absolute top-[75px] left-[100px]">
+            {/* Middle Layer - Compromising */}
+            <div className="absolute top-[150px] left-[100px]"> {/* Adjusted top */}
               <ModeBox modeKey="compromising" />
             </div>
+            
+            {/* Bottom Row */}
+            <div className="absolute top-[300px] left-0"> {/* Adjusted top */}
+              <ModeBox modeKey="avoiding" />
+            </div>
+            <div className="absolute top-[300px] left-[200px]"> {/* Adjusted top */}
+              <ModeBox modeKey="accommodating" />
+            </div>
           </div>
+          {/* Adjust horizontal axis line to be at the bottom of the 450px box area */}
+           <div className="absolute top-[450px] left-0 w-[400px] h-0.5 bg-foreground"></div>
         </div>
       </CardContent>
     </Card>
