@@ -60,6 +60,15 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     );
   };
   
+  // BOXES_TOP_PX = 40 (from 2.5rem)
+  // BOXES_LEFT_PX = 68 (from 3rem + 20px)
+  // AXIS_OFFSET_PX = 50
+
+  // Vertical Axis Line new left: 68px - 50px = 18px
+  // Assertiveness Tick Labels new left: 18px - 10px = 8px
+  // Horizontal Axis Line new top: 40px + 450px + 50px = 540px
+  // Parent new height: 580px + 50px = 630px
+
   return (
     <Card className="w-full shadow-xl overflow-hidden">
       <CardHeader>
@@ -69,47 +78,46 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento.
         </CardDescription>
       </CardHeader>
-      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[600px]">
+      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[650px]"> {/* Adjusted min-height for taller parent */}
         {/* Container for the entire chart including axes and labels */}
-        {/* Increased width to w-[520px] (400 for boxes + 120 for side labels) */}
-        {/* Increased height to h-[580px] (450 for boxes + 130 for top/bottom labels) */}
-        <div className="relative" style={{ width: '520px', height: '580px' }}>
+        {/* Increased height to 630px */}
+        <div className="relative" style={{ width: '520px', height: '630px' }}>
           
           {/* Assertiveness Axis Elements */}
-          {/* Main Assertiveness Label - Moved further left */}
+          {/* Main Assertiveness Label - Positioned far left */}
           <div className="absolute top-1/2 left-[5px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
-          {/* Assertive Tick Label - Rotated and positioned */}
-          <div className="absolute top-[calc(2.5rem+75px)] left-[40px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+          {/* Assertive Tick Label - Rotated and positioned left of the new line position */}
+          <div className="absolute top-[calc(2.5rem+75px)] left-[8px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             ASSERTIVE
           </div>
-          {/* Unassertive Tick Label - Rotated and positioned */}
-          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[40px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+          {/* Unassertive Tick Label - Rotated and positioned left of the new line position */}
+          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[8px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             UNASSERTIVE
           </div>
-          {/* Vertical Axis Line - Positioned to the left of boxes area */}
-          <div className="absolute top-[2.5rem] left-[calc(3rem+20px)] h-[450px] w-0.5 bg-foreground"></div> {/* 3rem from CardContent padding + 20px further for labels */}
+          {/* Vertical Axis Line - Positioned 50px to the left of boxes area */}
+          <div className="absolute top-[2.5rem] left-[18px] h-[450px] w-0.5 bg-foreground"></div>
 
           {/* Cooperativeness Axis Elements */}
-          {/* Main Cooperativeness Label - Moved slightly up */}
+          {/* Main Cooperativeness Label - Positioned relative to new parent bottom */}
           <div className="absolute bottom-[1rem] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
             COOPERATIVENESS
           </div>
-           {/* Uncooperative Tick Label - Centered under first column, moved up */}
+           {/* Uncooperative Tick Label - Positioned relative to new parent bottom */}
           <div className="absolute bottom-[3.5rem] left-[calc(3rem+20px+100px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
             UNCOOPERATIVE
           </div>
-          {/* Cooperative Tick Label - Centered under second column, moved up */}
+          {/* Cooperative Tick Label - Positioned relative to new parent bottom */}
           <div className="absolute bottom-[3.5rem] left-[calc(3rem+20px+300px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
             COOPERATIVE
           </div>
-          {/* Horizontal Axis Line - Positioned below boxes area, moved slightly up */}
-          <div className="absolute top-[calc(2.5rem+450px)] left-[calc(3rem+20px)] w-[400px] h-0.5 bg-foreground"></div>
+          {/* Horizontal Axis Line - Positioned 50px below boxes area */}
+          <div className="absolute top-[calc(2.5rem+450px+50px)] left-[calc(3rem+20px)] w-[400px] h-0.5 bg-foreground"></div>
           
           {/* Matrix Content Area (400px width, 450px height for boxes) */}
-          {/* Shifted right by 3rem + 20px to accommodate left axis labels */}
-          {/* Shifted down by 2.5rem to accommodate potential top elements or give breathing room */}
+          {/* Shifted right by `calc(3rem+20px)` (68px) to accommodate left axis labels */}
+          {/* Shifted down by `2.5rem` (40px) */}
           <div className="absolute top-[2.5rem] left-[calc(3rem+20px)] w-[400px] h-[450px]">
             {/* Top Row */}
             <div className="absolute top-0 left-0">
@@ -137,5 +145,3 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     </Card>
   );
 }
-
-    
