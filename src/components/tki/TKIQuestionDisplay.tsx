@@ -4,9 +4,9 @@
 import type { TKIQuestion } from '@/lib/tki-definitions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 interface TKIQuestionDisplayProps {
   question: TKIQuestion;
@@ -16,21 +16,28 @@ interface TKIQuestionDisplayProps {
 }
 
 const scoreOptions = [
-  { value: 1, label: "1 = Nunca" },
-  { value: 2, label: "2 = Raramente" },
-  { value: 3, label: "3 = Às vezes" },
-  { value: 4, label: "4 = Com frequência" },
-  { value: 5, label: "5 = Habitualmente" },
+  { value: 1, label: "Nunca" },
+  { value: 2, label: "Raramente" },
+  { value: 3, label: "Às vezes" },
+  { value: 4, label: "Com frequência" },
+  { value: 5, label: "Habitualmente" },
 ];
 
 export function TKIQuestionDisplay({ question, questionNumber, totalQuestions, onAnswer }: TKIQuestionDisplayProps) {
-  const [selectedValue, setSelectedValue] = useState<string | undefined>(undefined);
+  const [selectedValue, setSelectedValue] = useState<number>(3); // Default to 'Às vezes'
+
+  // Reset slider to default when question changes
+  useEffect(() => {
+    setSelectedValue(3);
+  }, [question.id]);
 
   const handleSubmit = () => {
-    if (selectedValue) {
-      onAnswer(parseInt(selectedValue, 10));
-      setSelectedValue(undefined); // Reset for next question if any
-    }
+    onAnswer(selectedValue);
+  };
+
+  const getCurrentScoreLabel = () => {
+    const option = scoreOptions.find(opt => opt.value === selectedValue);
+    return option ? option.label : "Às vezes";
   };
 
   return (
@@ -40,26 +47,27 @@ export function TKIQuestionDisplay({ question, questionNumber, totalQuestions, o
         <CardDescription>{question.statement}</CardDescription>
       </CardHeader>
       <CardContent>
-        <RadioGroup 
-          value={selectedValue} 
-          onValueChange={setSelectedValue}
-          className="space-y-3"
-          aria-label="Escolha a frequência"
-        >
-          <p className="text-sm text-muted-foreground mb-3">Com que frequência você se comporta dessa maneira?</p>
-          {scoreOptions.map(option => (
-            <div key={option.value} className="flex items-center space-x-3 p-3 border rounded-lg hover:bg-secondary/50 transition-colors">
-              <RadioGroupItem value={option.value.toString()} id={`q${question.id}-opt${option.value}`} />
-              <Label htmlFor={`q${question.id}-opt${option.value}`} className="text-base leading-relaxed cursor-pointer flex-1">
-                {option.label}
-              </Label>
-            </div>
-          ))}
-        </RadioGroup>
+        <div className="space-y-6 pt-4">
+          <Label htmlFor={`q${question.id}-slider`} className="text-sm text-muted-foreground mb-2 block">
+            Com que frequência você se comporta dessa maneira?
+          </Label>
+          <Slider
+            id={`q${question.id}-slider`}
+            min={1}
+            max={5}
+            step={1}
+            value={[selectedValue]}
+            onValueChange={(values) => setSelectedValue(values[0])}
+            className="w-full"
+            aria-label="Escolha a frequência"
+          />
+          <div className="text-center text-lg font-medium text-primary mt-2" aria-live="polite">
+            {getCurrentScoreLabel()}
+          </div>
+        </div>
         <Button 
           onClick={handleSubmit} 
-          disabled={!selectedValue} 
-          className="w-full mt-8 text-lg py-6 shadow-md hover:shadow-lg transition-all duration-300"
+          className="w-full mt-10 text-lg py-6 shadow-md hover:shadow-lg transition-all duration-300"
           aria-label={questionNumber === totalQuestions ? "Finalizar Avaliação" : "Próxima Questão"}
         >
           {questionNumber === totalQuestions ? "Finalizar Avaliação" : "Próxima Questão"}
