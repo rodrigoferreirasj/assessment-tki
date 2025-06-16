@@ -15,8 +15,12 @@ export interface TKIMode {
   label: string;
   description: string;
   Icon: (props: LucideProps) => JSX.Element;
-  colorClass: string; 
-  promptTerm: string; 
+  colorClass: string;
+  promptTerm: string; // Kept for consistency, though AI prompt is removed
+  objetivo: string;
+  postura: string;
+  tipoRaciocinio: string;
+  resultado: string;
 }
 
 export const TKI_MODES: TKIMode[] = [
@@ -26,7 +30,11 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Assertivo e não cooperativo. Persegue os próprios interesses à custa dos outros.',
     Icon: Target,
     colorClass: 'text-red-500',
-    promptTerm: 'Competing'
+    promptTerm: 'Competing',
+    objetivo: 'Atingir os meus objetivos',
+    postura: 'Sei o que está certo. Não questionem o meu julgamento ou autoridade',
+    tipoRaciocinio: 'É melhor arriscar e causar ressentimento do que abandonar a questão',
+    resultado: 'Sinto-me recompensado, mas a outra parte pode sentir-se derrotada e possivelmente humilhada'
   },
   {
     key: 'collaborating',
@@ -34,7 +42,11 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Assertivo e cooperativo. Tenta encontrar uma solução ganha-ganha.',
     Icon: UsersRound,
     colorClass: 'text-blue-500',
-    promptTerm: 'Collaborating'
+    promptTerm: 'Collaborating',
+    objetivo: 'Resolver o problema juntos',
+    postura: 'Está é a minha posição. Qual é a sua? Comprometo-me a encontrar a melhor solução possível. O que os fatos nos sugerem?',
+    tipoRaciocinio: 'Cada posição é importante, se bem que não sejam igualmente válidas. Ênfase deve ser colocada na qualidade do resultado e na justiça do processo de tomada de decisão',
+    resultado: 'Maior probabilidade de resolver o problema. Ambas as partes se comprometem com a solução e sentem-se satisfeitas por terem sido tratadas com justiça'
   },
   {
     key: 'compromising',
@@ -42,7 +54,11 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Intermediário em assertividade e cooperação. Busca um meio-termo.',
     Icon: GitMerge,
     colorClass: 'text-yellow-500',
-    promptTerm: 'Compromising'
+    promptTerm: 'Compromising',
+    objetivo: 'Chegar a um acordo rapidamente',
+    postura: 'Vamos procurar uma solução com que todos possamos viver, e continuar a trabalhar.',
+    tipoRaciocinio: 'Os conflitos prolongados distraem as pessoas do seu trabalho e causam sentimentos amargos e desagradáveis',
+    resultado: 'Os participantes escolhem soluções rápidas em vez de eficazes'
   },
   {
     key: 'avoiding',
@@ -50,7 +66,11 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Não assertivo e não cooperativo. Adia ou se esquiva do conflito.',
     Icon: ShieldOff,
     colorClass: 'text-gray-500',
-    promptTerm: 'Avoiding'
+    promptTerm: 'Avoiding',
+    objetivo: 'Evitar ter de lidar com o conflito',
+    postura: 'Sou neutro quanto ao assunto. Deixem-me pensar sobre isso. É um problema dos outros',
+    tipoRaciocinio: 'As discórdias são inerentemente más porque provocam tensões',
+    resultado: 'Os problemas interpessoais não são resolvidos, causando frustração a longo prazo, manifestada de múltiplas formas'
   },
   {
     key: 'accommodating',
@@ -58,7 +78,11 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Não assertivo e cooperativo. Coloca os interesses dos outros acima dos próprios.',
     Icon: Accessibility,
     colorClass: 'text-green-500',
-    promptTerm: 'Accommodating'
+    promptTerm: 'Accommodating',
+    objetivo: 'Não aborrecer o outro',
+    postura: 'Como é que posso ajudá-lo a sentir-se bem quanto a isso? A minha posição não é tão importante assim que mereça arriscar sentirmo-nos mal um com o outro.',
+    tipoRaciocinio: 'Manter relações harmônicas deve ser a nossa maior prioridade',
+    resultado: 'O outro pode aproveitar-se'
   },
 ];
 

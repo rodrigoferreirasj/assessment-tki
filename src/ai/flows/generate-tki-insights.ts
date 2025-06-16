@@ -1,7 +1,10 @@
+
 'use server';
 
 /**
  * @fileOverview Generates personalized insights and descriptions of a user's TKI profile using AI.
+ * THIS FILE IS NO LONGER ACTIVELY USED AS OF THE LATEST UPDATE.
+ * Static content is now displayed based on dominant scores.
  *
  * - generateTKIInsights - A function that generates TKI insights.
  * - GenerateTKIInsightsInput - The input type for the generateTKIInsights function.
@@ -26,7 +29,13 @@ const GenerateTKIInsightsOutputSchema = z.object({
 export type GenerateTKIInsightsOutput = z.infer<typeof GenerateTKIInsightsOutputSchema>;
 
 export async function generateTKIInsights(input: GenerateTKIInsightsInput): Promise<GenerateTKIInsightsOutput> {
-  return generateTKIInsightsFlow(input);
+  // This flow is no longer called by the application but is kept for potential future use or reference.
+  // It would require re-integration if AI insights are desired again.
+  // For now, it will return a placeholder if somehow invoked.
+  if (generateTKIInsightsFlow) {
+     return generateTKIInsightsFlow(input);
+  }
+  return { insights: "AI Insight generation is currently disabled."};
 }
 
 const prompt = ai.definePrompt({
