@@ -47,14 +47,14 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
   const ModeBox = ({ modeKey }: { modeKey: TKIProfileKey }) => {
     const mode = getMode(modeKey);
     const isDominant = mode.percentage === maxPercentage && maxPercentage > 0;
-    // For HSL, to make it transparent, we use hsla(). Example: hsl(50 80% 50%) becomes hsla(50 80% 50% / 0.3)
+    // For HSL, to make it transparent, we use hsla(). Example: hsl(50 80% 50%) becomes hsla(50 80% 50% / 0.25)
     const dominantBgStyle = isDominant ? { backgroundColor: mode.rawColor.replace('hsl(', 'hsla(').replace(')', ', 0.25)') } : {};
 
 
     return (
       <div
         className={cn(
-          "border-4 p-3 sm:p-4 aspect-square flex flex-col items-center justify-center text-center",
+          "border-4 p-3 sm:p-4 flex flex-col items-center justify-center text-center h-full w-full", // Removed aspect-square, ensured h-full w-full
         )}
         style={{ ...mode.colorStyle, ...dominantBgStyle }}
       >
@@ -80,33 +80,33 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           {/* Assertiveness Axis Line & Labels */}
           <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px bg-border -z-10"></div>
           <div className="absolute -left-6 xs:-left-8 sm:-left-12 top-0 bottom-0 flex flex-col justify-between items-center w-10 xs:w-12 sm:w-16 py-2 text-xs sm:text-sm font-medium text-muted-foreground select-none">
-            <span className="transform -rotate-90 whitespace-nowrap origin-center -translate-y-1/2 relative top-[25%]">ASSERTIVO</span>
-            <span className="transform -rotate-90 whitespace-nowrap origin-center translate-y-1/2 relative bottom-[25%]">NÃO ASSERTIVO</span>
+            <span className="transform -rotate-90 whitespace-nowrap origin-center -translate-y-1/2 relative top-[16.66%]">ASSERTIVO</span> {/* Adjusted for 3 rows */}
+            <span className="transform -rotate-90 whitespace-nowrap origin-center translate-y-1/2 relative bottom-[16.66%]">NÃO ASSERTIVO</span> {/* Adjusted for 3 rows */}
           </div>
           
           {/* Cooperativeness Axis Line & Labels */}
           <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-px bg-border -z-10"></div>
           <div className="absolute -bottom-5 xs:-bottom-6 sm:-bottom-8 left-0 right-0 flex justify-between items-center h-10 text-xs sm:text-sm font-medium text-muted-foreground select-none px-2">
-            <span className="whitespace-nowrap relative left-[15%] -translate-x-1/2">NÃO COOPERATIVO</span>
-            <span className="whitespace-nowrap relative right-[15%] translate-x-1/2">COOPERATIVO</span>
+            <span className="whitespace-nowrap relative left-[16.66%] -translate-x-1/2">NÃO COOPERATIVO</span> {/* Adjusted for 3 columns */}
+            <span className="whitespace-nowrap relative right-[16.66%] translate-x-1/2">COOPERATIVO</span> {/* Adjusted for 3 columns */}
           </div>
 
-          {/* Main Grid for TKI modes - 3x3 conceptual layout */}
-          <div className="grid grid-cols-3 grid-rows-3 gap-2 sm:gap-4 p-6 xs:p-8 sm:p-10">
+          {/* Main Grid for TKI modes - 3x3 cross shape */}
+          <div className="grid grid-cols-3 grid-rows-3 h-72 sm:h-96"> {/* No gap, added fixed height */}
             {/* Row 1 */}
-            <div className="flex items-center justify-center"><ModeBox modeKey="competing" /></div>
-            <div /> 
-            <div className="flex items-center justify-center"><ModeBox modeKey="collaborating" /></div>
-            
-            {/* Row 2 */}
-            <div />
-            <div className="flex items-center justify-center"><ModeBox modeKey="compromising" /></div>
-            <div />
+            <div /> {/* R1 C1 - Empty */}
+            <div className="col-start-2 row-start-1"><ModeBox modeKey="competing" /></div> {/* R1 C2 */}
+            <div /> {/* R1 C3 - Empty */}
 
+            {/* Row 2 */}
+            <div className="col-start-1 row-start-2"><ModeBox modeKey="avoiding" /></div> {/* R2 C1 */}
+            <div className="col-start-2 row-start-2"><ModeBox modeKey="compromising" /></div> {/* R2 C2 */}
+            <div className="col-start-3 row-start-2"><ModeBox modeKey="collaborating" /></div> {/* R2 C3 */}
+            
             {/* Row 3 */}
-            <div className="flex items-center justify-center"><ModeBox modeKey="avoiding" /></div>
-            <div />
-            <div className="flex items-center justify-center"><ModeBox modeKey="accommodating" /></div>
+            <div /> {/* R3 C1 - Empty */}
+            <div className="col-start-2 row-start-3"><ModeBox modeKey="accommodating" /></div> {/* R3 C2 */}
+            <div /> {/* R3 C3 - Empty */}
           </div>
         </div>
       </CardContent>
