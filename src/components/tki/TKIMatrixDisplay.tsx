@@ -69,27 +69,48 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento.
         </CardDescription>
       </CardHeader>
-      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[550px]"> {/* Increased min-height */}
-        <div className="relative" style={{ width: '480px', height: '550px' }}> {/* Outer container for axes and matrix, height increased */}
+      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[600px]">
+        {/* Container for the entire chart including axes and labels */}
+        {/* Increased width to w-[520px] (400 for boxes + 120 for side labels) */}
+        {/* Increased height to h-[580px] (450 for boxes + 130 for top/bottom labels) */}
+        <div className="relative" style={{ width: '520px', height: '580px' }}>
           
           {/* Assertiveness Axis Elements */}
-          <div className="absolute -left-12 top-[75px] -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none">ASSERTIVE</div> {/* Aligned with center of top row boxes */}
-          <div className="absolute -left-12 top-[375px] -translate-y-1/2 text-xs font-semibold text-muted-foreground select-none">UNASSERTIVE</div> {/* Aligned with center of bottom row boxes (300 + 150/2) */}
-          <div className="absolute -left-20 top-1/2 -translate-y-1/2 transform -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
+          {/* Main Assertiveness Label - Moved further left */}
+          <div className="absolute top-1/2 left-[5px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
-          <div className="absolute left-0 top-0 h-[450px] w-0.5 bg-foreground"></div> {/* Vertical Axis Line, height increased */}
+          {/* Assertive Tick Label - Rotated and positioned */}
+          <div className="absolute top-[calc(2.5rem+75px)] left-[40px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+            ASSERTIVE
+          </div>
+          {/* Unassertive Tick Label - Rotated and positioned */}
+          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[40px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+            UNASSERTIVE
+          </div>
+          {/* Vertical Axis Line - Positioned to the left of boxes area */}
+          <div className="absolute top-[2.5rem] left-[calc(3rem+20px)] h-[450px] w-0.5 bg-foreground"></div> {/* 3rem from CardContent padding + 20px further for labels */}
 
           {/* Cooperativeness Axis Elements */}
-          <div className="absolute -bottom-12 left-[100px] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">UNCOOPERATIVE</div> {/* Centered under first column of boxes */}
-          <div className="absolute -bottom-12 right-[100px] translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">COOPERATIVE</div> {/* Centered under second column of boxes */}
-          <div className="absolute -bottom-[68px] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
+          {/* Main Cooperativeness Label - Moved slightly up */}
+          <div className="absolute bottom-[1rem] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
             COOPERATIVENESS
           </div>
-          <div className="absolute bottom-0 left-0 w-[400px] h-0.5 bg-foreground"></div> {/* Horizontal Axis Line (relative to its new position) - This needs to be adjusted based on box container */}
+           {/* Uncooperative Tick Label - Centered under first column, moved up */}
+          <div className="absolute bottom-[3.5rem] left-[calc(3rem+20px+100px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
+            UNCOOPERATIVE
+          </div>
+          {/* Cooperative Tick Label - Centered under second column, moved up */}
+          <div className="absolute bottom-[3.5rem] left-[calc(3rem+20px+300px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
+            COOPERATIVE
+          </div>
+          {/* Horizontal Axis Line - Positioned below boxes area, moved slightly up */}
+          <div className="absolute top-[calc(2.5rem+450px)] left-[calc(3rem+20px)] w-[400px] h-0.5 bg-foreground"></div>
           
-          {/* Matrix Content Area (400px width, 450px height) */}
-          <div className="absolute top-0 left-0 w-[400px] h-[450px]"> {/* Height increased */}
+          {/* Matrix Content Area (400px width, 450px height for boxes) */}
+          {/* Shifted right by 3rem + 20px to accommodate left axis labels */}
+          {/* Shifted down by 2.5rem to accommodate potential top elements or give breathing room */}
+          <div className="absolute top-[2.5rem] left-[calc(3rem+20px)] w-[400px] h-[450px]">
             {/* Top Row */}
             <div className="absolute top-0 left-0">
               <ModeBox modeKey="competing" />
@@ -99,22 +120,22 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
             </div>
 
             {/* Middle Layer - Compromising */}
-            <div className="absolute top-[150px] left-[100px]"> {/* Adjusted top */}
+            <div className="absolute top-[150px] left-[100px]">
               <ModeBox modeKey="compromising" />
             </div>
             
             {/* Bottom Row */}
-            <div className="absolute top-[300px] left-0"> {/* Adjusted top */}
+            <div className="absolute top-[300px] left-0">
               <ModeBox modeKey="avoiding" />
             </div>
-            <div className="absolute top-[300px] left-[200px]"> {/* Adjusted top */}
+            <div className="absolute top-[300px] left-[200px]">
               <ModeBox modeKey="accommodating" />
             </div>
           </div>
-          {/* Adjust horizontal axis line to be at the bottom of the 450px box area */}
-           <div className="absolute top-[450px] left-0 w-[400px] h-0.5 bg-foreground"></div>
         </div>
       </CardContent>
     </Card>
   );
 }
+
+    
