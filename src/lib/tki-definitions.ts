@@ -1,14 +1,13 @@
+
 import type { LucideProps } from 'lucide-react';
-import { Sword, Users, Scale, ShieldOff, HelpingHand, Target, UsersRound, GitMerge, Accessibility, Orbit } from 'lucide-react';
+import { Target, UsersRound, GitMerge, ShieldOff, Accessibility } from 'lucide-react';
 
 export type TKIProfileKey = 'competing' | 'collaborating' | 'compromising' | 'avoiding' | 'accommodating';
 
 export interface TKIQuestion {
   id: number;
-  statementA: string;
-  statementB: string;
-  modeA: TKIProfileKey;
-  modeB: TKIProfileKey;
+  statement: string;
+  mode: TKIProfileKey;
 }
 
 export interface TKIMode {
@@ -16,8 +15,8 @@ export interface TKIMode {
   label: string;
   description: string;
   Icon: (props: LucideProps) => JSX.Element;
-  colorClass: string; // For charts or highlights
-  promptTerm: string; // Term to use for AI prompt
+  colorClass: string; 
+  promptTerm: string; 
 }
 
 export const TKI_MODES: TKIMode[] = [
@@ -25,7 +24,7 @@ export const TKI_MODES: TKIMode[] = [
     key: 'competing',
     label: 'Competição',
     description: 'Assertivo e não cooperativo. Persegue os próprios interesses à custa dos outros.',
-    Icon: Target, // Was Sword
+    Icon: Target,
     colorClass: 'text-red-500',
     promptTerm: 'Competing'
   },
@@ -33,7 +32,7 @@ export const TKI_MODES: TKIMode[] = [
     key: 'collaborating',
     label: 'Colaboração',
     description: 'Assertivo e cooperativo. Tenta encontrar uma solução ganha-ganha.',
-    Icon: UsersRound, // Was Users
+    Icon: UsersRound,
     colorClass: 'text-blue-500',
     promptTerm: 'Collaborating'
   },
@@ -41,7 +40,7 @@ export const TKI_MODES: TKIMode[] = [
     key: 'compromising',
     label: 'Compromisso',
     description: 'Intermediário em assertividade e cooperação. Busca um meio-termo.',
-    Icon: GitMerge, // Was Scale
+    Icon: GitMerge,
     colorClass: 'text-yellow-500',
     promptTerm: 'Compromising'
   },
@@ -57,85 +56,43 @@ export const TKI_MODES: TKIMode[] = [
     key: 'accommodating',
     label: 'Acomodação',
     description: 'Não assertivo e cooperativo. Coloca os interesses dos outros acima dos próprios.',
-    Icon: Accessibility, // Was HelpingHand
+    Icon: Accessibility,
     colorClass: 'text-green-500',
     promptTerm: 'Accommodating'
   },
 ];
 
-// Sample TKI questions (A real TKI has 30 items)
-// For simplicity, 10 questions.
 export const TKI_QUESTIONS: TKIQuestion[] = [
-  {
-    id: 1,
-    statementA: "Há momentos em que deixo os outros assumirem a responsabilidade por resolver o problema.",
-    modeA: "accommodating",
-    statementB: "Em vez de negociar sobre os pontos em que discordamos, tento enfatizar os pontos em que ambos concordamos.",
-    modeB: "collaborating",
-  },
-  {
-    id: 2,
-    statementA: "Tento encontrar uma solução de meio-termo.",
-    modeA: "compromising",
-    statementB: "Tento lidar com todas as preocupações dele e minhas.",
-    modeB: "collaborating",
-  },
-  {
-    id: 3,
-    statementA: "Normalmente sou firme em perseguir meus objetivos.",
-    modeA: "competing",
-    statementB: "Posso tentar acalmar os sentimentos do outro e preservar nosso relacionamento.",
-    modeB: "accommodating",
-  },
-  {
-    id: 4,
-    statementA: "Tento encontrar uma solução de meio-termo.",
-    modeA: "compromising",
-    statementB: "Às vezes sacrifico meus próprios desejos pelos desejos da outra pessoa.",
-    modeB: "accommodating",
-  },
-  {
-    id: 5,
-    statementA: "Eu consistentemente busco a ajuda do outro para encontrar uma solução.",
-    modeA: "collaborating",
-    statementB: "Tento fazer o que é necessário para evitar tensões inúteis.",
-    modeB: "avoiding",
-  },
-  {
-    id: 6,
-    statementA: "Tento evitar criar sentimentos desagradáveis para mim mesmo.",
-    modeA: "avoiding",
-    statementB: "Tento impor minha posição.",
-    modeB: "competing",
-  },
-  {
-    id: 7,
-    statementA: "Tento adiar o problema até ter tido algum tempo para pensar sobre ele.",
-    modeA: "avoiding",
-    statementB: "Eu cedo em alguns pontos em troca de outros.",
-    modeB: "compromising",
-  },
-  {
-    id: 8,
-    statementA: "Normalmente sou firme em perseguir meus objetivos.",
-    modeA: "competing",
-    statementB: "Tento trazer todas as preocupações e questões imediatamente à tona.",
-    modeB: "collaborating",
-  },
-  {
-    id: 9,
-    statementA: "Sinto que as diferenças nem sempre valem a pena se preocupar.",
-    modeA: "avoiding",
-    statementB: "Faço algum esforço para conseguir o que quero.",
-    modeB: "competing",
-  },
-  {
-    id: 10,
-    statementA: "Normalmente sou firme em perseguir meus objetivos.",
-    modeA: "competing",
-    statementB: "Tento encontrar uma solução de meio-termo.",
-    modeB: "compromising",
-  },
+  // Collaborating
+  { id: 1, statement: "Expões o problema claramente e procura uma solução", mode: "collaborating" },
+  { id: 6, statement: "Enfrenta abertamente as questões", mode: "collaborating" },
+  { id: 11, statement: "Não deixa uma questão se encerrar sem que esteja resolvida", mode: "collaborating" },
+  { id: 16, statement: "Encara o conflito de forma direta", mode: "collaborating" },
+  { id: 21, statement: "Exprime claramente o seu ponto de vista", mode: "collaborating" },
+  // Avoiding
+  { id: 2, statement: "Evita argumentar", mode: "avoiding" },
+  { id: 7, statement: "Procura não se envolver", mode: "avoiding" },
+  { id: 12, statement: "Desiste facilmente", mode: "avoiding" },
+  { id: 17, statement: "Retira-se da situação", mode: "avoiding" },
+  { id: 22, statement: "Ignora o conflito", mode: "avoiding" },
+  // Competing
+  { id: 3, statement: "Força a aceitação do seu ponto de vista", mode: "competing" },
+  { id: 8, statement: "Insiste numa determinada solução", mode: "competing" },
+  { id: 13, statement: "Tenta levar avançar sempre", mode: "competing" },
+  { id: 18, statement: "Não considera um \"não\" como uma resposta", mode: "competing" },
+  { id: 23, statement: "Impõe a sua solução", mode: "competing" },
+  // Accommodating
+  { id: 4, statement: "Enfatiza os interesses comuns", mode: "accommodating" },
+  { id: 9, statement: "Acentua que as diferenças são menos importantes que os fins comuns", mode: "accommodating" },
+  { id: 14, statement: "Atenua as diferenças", mode: "accommodating" },
+  { id: 19, statement: "Procura suavizar as discordâncias", mode: "accommodating" },
+  { id: 24, statement: "Atua como se os objetivos comuns fossem de importância primária", mode: "accommodating" },
+  // Compromising
+  { id: 5, statement: "Procura encontrar um compromisso", mode: "compromising" },
+  { id: 10, statement: "Procura uma situação intermediária", mode: "compromising" },
+  { id: 15, statement: "Está pronto a negociar", mode: "compromising" },
+  { id: 20, statement: "Cede um pouco para receber algo em troca", mode: "compromising" },
+  { id: 25, statement: "Leva em consideração ambos os lados do problema", mode: "compromising" },
 ];
 
 export type TKIScores = Record<TKIProfileKey, number>;

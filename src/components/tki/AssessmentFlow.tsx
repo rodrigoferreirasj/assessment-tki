@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -18,40 +19,35 @@ export function AssessmentFlow() {
     setStartTime(Date.now());
   }, []);
 
-  const handleAnswer = (chosenMode: TKIProfileKey) => {
-    setScores(prevScores => ({
-      ...prevScores,
-      [chosenMode]: prevScores[chosenMode] + 1,
-    }));
+  const handleAnswer = (chosenScore: number) => {
+    const currentQuestion = TKI_QUESTIONS[currentQuestionIndex];
+    const modeToUpdate = currentQuestion.mode;
+
+    const newScores = {
+      ...scores,
+      [modeToUpdate]: scores[modeToUpdate] + chosenScore,
+    };
+    
+    setScores(newScores);
 
     if (currentQuestionIndex < TKI_QUESTIONS.length - 1) {
       setCurrentQuestionIndex(prevIndex => prevIndex + 1);
     } else {
       // Assessment finished
       const endTime = Date.now();
-      const duration = startTime ? (endTime - startTime) / 1000 : 0; // duration in seconds
+      const duration = startTime ? Math.round((endTime - startTime) / 1000) : 0; // duration in seconds
       
-      const queryParams = new URLSearchParams();
-      for (const key in scores) {
-        queryParams.append(key, (scores[key as TKIProfileKey] + (chosenMode === key ? 1 : 0)).toString()); // Add score for the last question
-      }
-      // The current logic adds score for the last question twice, once in setScores, once in queryParams.
-      // Correct approach:
-      const finalScores = {
-        ...scores,
-        [chosenMode]: scores[chosenMode] + 1,
-      };
       const finalQueryParams = new URLSearchParams();
-       for (const key in finalScores) {
-        finalQueryParams.append(key, (finalScores[key as TKIProfileKey]).toString());
+      for (const key in newScores) {
+        finalQueryParams.append(key, (newScores[key as TKIProfileKey]).toString());
       }
-      finalQueryParams.append('duration', duration.toFixed(0));
+      finalQueryParams.append('duration', duration.toString());
 
       router.push(`/results?${finalQueryParams.toString()}`);
     }
   };
 
-  const progressPercentage = (currentQuestionIndex / TKI_QUESTIONS.length) * 100;
+  const progressPercentage = ((currentQuestionIndex + 1) / TKI_QUESTIONS.length) * 100;
 
   if (TKI_QUESTIONS.length === 0) {
     return <p>Nenhuma questão de avaliação carregada.</p>;
