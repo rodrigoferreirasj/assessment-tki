@@ -36,11 +36,12 @@ body {
     --input: 210 20% 90%; /* Input background */
     --ring: 207 82% 68%; /* Primary color for rings */
 
-    --chart-1: 207 82% 68%; /* Soft Blue */
-    --chart-2: 127 36% 71%; /* Light Green */
-    --chart-3: 43 74% 66%; /* Soft Orange */
-    --chart-4: 0 84.2% 60.2%; /* Soft Red */
-    --chart-5: 280 65% 60%; /* Soft Purple */
+    /* Updated Chart Colors */
+    --chart-1: 50 80% 50%; /* Dark Yellow for Competição */
+    --chart-2: 39 90% 55%; /* Orange for Colaboração */
+    --chart-3: 330 80% 65%; /* Pink for Compromisso */
+    --chart-4: 300 70% 60%; /* Magenta for Fuga/Evitação */
+    --chart-5: 280 65% 60%; /* Soft Purple for Acomodação (remains) */
     
     --radius: 0.5rem;
 
@@ -83,11 +84,12 @@ body {
     --input: 210 20% 25%;
     --ring: 207 82% 68%;
 
-    --chart-1: 207 75% 60%;
-    --chart-2: 127 40% 65%;
-    --chart-3: 43 70% 60%;
-    --chart-4: 0 70% 55%;
-    --chart-5: 280 60% 55%;
+    /* Updated Chart Colors for Dark Mode */
+    --chart-1: 50 75% 45%;   /* Dark Yellow for Competição */
+    --chart-2: 39 80% 50%;   /* Orange for Colaboração */
+    --chart-3: 330 70% 60%;  /* Pink for Compromisso */
+    --chart-4: 300 65% 55%;  /* Magenta for Fuga/Evitação */
+    --chart-5: 280 60% 55%;  /* Soft Purple for Acomodação (remains) */
 
     --sidebar-background: 210 20% 10%;
     --sidebar-foreground: 210 33% 92%;
