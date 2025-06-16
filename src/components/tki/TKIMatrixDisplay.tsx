@@ -69,35 +69,37 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento.
         </CardDescription>
       </CardHeader>
-      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[650px]">
-        <div className="relative" style={{ width: '520px', height: '630px' }}>
+      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[700px]">
+        <div className="relative" style={{ width: 'calc(520px + 50px)', height: 'calc(630px + 50px)' }}> {/* Increased width and height for axes spacing */}
           
-          {/* Assertiveness Axis Elements */}
-          <div className="absolute top-1/2 left-[5px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
+          {/* Assertiveness Axis Elements - Shifted 50px left from mode boxes */}
+          <div className="absolute top-1/2 left-[43px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
-          <div className="absolute top-[calc(2.5rem+75px)] left-[10px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+          <div className="absolute top-[calc(2.5rem+75px)] left-[53px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             ASSERTIVE
           </div>
-          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[10px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[53px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             UNASSERTIVE
           </div>
-          <div className="absolute top-[2.5rem] left-[18px] h-[450px] w-0.5 bg-foreground"></div>
+          {/* Vertical line is 50px to the left of mode boxes */}
+          <div className="absolute top-[2.5rem] left-[calc(18px+50px)] h-[450px] w-0.5 bg-foreground"></div>
 
-          {/* Cooperativeness Axis Elements */}
-          <div className="absolute bottom-[1rem] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
+          {/* Cooperativeness Axis Elements - Shifted 50px down from mode boxes */}
+          <div className="absolute bottom-[calc(1rem+50px)] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
             COOPERATIVENESS
           </div>
-          <div className="absolute bottom-[3.5rem] left-[calc(3rem+20px+100px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
+          <div className="absolute bottom-[calc(3.5rem+50px)] left-[calc(3rem+20px+50px+100px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
             UNCOOPERATIVE
           </div>
-          <div className="absolute bottom-[3.5rem] left-[calc(3rem+20px+300px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
+          <div className="absolute bottom-[calc(3.5rem+50px)] left-[calc(3rem+20px+50px+300px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
             COOPERATIVE
           </div>
-          <div className="absolute top-[calc(2.5rem+450px+50px)] left-[calc(3rem+20px)] w-[400px] h-0.5 bg-foreground"></div>
+           {/* Horizontal line is 50px below mode boxes */}
+          <div className="absolute top-[calc(2.5rem+450px+50px)] left-[calc(3rem+20px+50px)] w-[400px] h-0.5 bg-foreground"></div>
           
-          {/* Matrix Content Area (400px width, 450px height for boxes) */}
-          <div className="absolute top-[2.5rem] left-[calc(3rem+20px)] w-[400px] h-[450px]">
+          {/* Matrix Content Area (400px width, 450px height for boxes) - Shifted 50px right for axis space */}
+          <div className="absolute top-[2.5rem] left-[calc(3rem+20px+50px)] w-[400px] h-[450px]">
             {/* Top Row */}
             <div className="absolute top-0 left-0">
               <ModeBox modeKey="competing" />
