@@ -72,8 +72,8 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
       <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[700px]">
         <div className="relative" style={{ width: 'calc(520px + 50px)', height: 'calc(630px + 50px)' }}> {/* Increased width and height for axes spacing */}
           
-          {/* Assertiveness Axis Elements - Shifted 50px left from mode boxes */}
-          <div className="absolute top-1/2 left-[-7px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
+          {/* Assertiveness Axis Elements */}
+          <div className="absolute top-[290px] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
           <div className="absolute top-[calc(2.5rem+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
@@ -85,7 +85,7 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           {/* Vertical line is 50px to the left of mode boxes */}
           <div className="absolute top-[2.5rem] left-[calc(18px+50px)] h-[450px] w-0.5 bg-foreground"></div>
 
-          {/* Cooperativeness Axis Elements - Shifted 50px down from mode boxes */}
+          {/* Cooperativeness Axis Elements */}
           <div className="absolute bottom-[calc(1rem+50px)] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
             COOPERATIVENESS
           </div>
@@ -126,4 +126,3 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     </Card>
   );
 }
-
