@@ -73,13 +73,13 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
         <div className="relative" style={{ width: 'calc(520px + 50px)', height: 'calc(630px + 50px)' }}> {/* Increased width and height for axes spacing */}
           
           {/* Assertiveness Axis Elements - Shifted 50px left from mode boxes */}
-          <div className="absolute top-1/2 left-[43px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
+          <div className="absolute top-1/2 left-[-7px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
-          <div className="absolute top-[calc(2.5rem+75px)] left-[53px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+          <div className="absolute top-[calc(2.5rem+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             ASSERTIVE
           </div>
-          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[53px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
+          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             UNASSERTIVE
           </div>
           {/* Vertical line is 50px to the left of mode boxes */}
@@ -126,3 +126,4 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     </Card>
   );
 }
+
