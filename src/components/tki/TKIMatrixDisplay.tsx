@@ -69,11 +69,11 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento.
         </CardDescription>
       </CardHeader>
-      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[700px]">
-        <div className="relative" style={{ width: 'calc(520px + 50px)', height: 'calc(630px + 50px)' }}> {/* Increased width and height for axes spacing */}
+      <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[750px]">
+        <div className="relative" style={{ width: 'calc(520px + 100px)', height: 'calc(630px + 100px)' }}> {/* Increased width and height for axes spacing */}
           
           {/* Assertiveness Axis Elements */}
-          <div className="absolute top-[290px] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
+          <div className="absolute top-[290px] left-[-47px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
           <div className="absolute top-[calc(2.5rem+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
@@ -126,3 +126,4 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     </Card>
   );
 }
+
