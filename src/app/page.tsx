@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { AppHeader } from "@/components/tki/Header";
+import AppFooter from "@/components/layout/AppFooter"; // Import the new footer
 import Link from "next/link";
 import { ArrowRight, BarChart3, Lightbulb, Puzzle } from "lucide-react";
 import { UserDataModal } from '@/components/tki/UserDataModal';
@@ -81,13 +82,9 @@ export default function WelcomePage() {
             </CardContent>
           </Card>
         </section>
-        <footer className={cn(
-          "mt-12 text-center text-foreground/60 text-sm",
-          "print:hidden"
-          )}>
-            <p>&copy; {new Date().getFullYear()} TKI Insights. Todos os direitos reservados.</p>
-            <p className="mt-1">Baseado no Thomas-Kilmann Conflict Mode Instrument.</p>
-        </footer>
+        <div className="mt-auto w-full pt-12"> {/* Ensure footer is pushed down */}
+            <AppFooter showTKIBasis={true} />
+        </div>
       </main>
       <UserDataModal 
         isOpen={isModalOpen} 

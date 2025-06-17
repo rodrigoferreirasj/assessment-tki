@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Loader2, ArrowLeft, RefreshCw, Printer } from "lucide-react";
 import { useSearchParams } from 'next/navigation'; // Import useSearchParams
+import AppFooter from "@/components/layout/AppFooter"; // Import the new footer
 import { cn } from "@/lib/utils";
 
 // This is a Client Component that uses the searchParams
@@ -95,12 +96,9 @@ export default function ResultsPage() {
           <ResultsContentWrapper />
         </Suspense>
       </main>
-      <footer className={cn(
-        "py-6 text-center text-foreground/60 text-sm border-t border-border/50",
-        "print:hidden"
-      )}>
-        <p>&copy; {new Date().getFullYear()} TKI Insights. Todos os direitos reservados.</p>
-      </footer>
+      <div className="mt-auto w-full"> {/* Ensure footer is pushed down */}
+        <AppFooter />
+      </div>
     </>
   );
 }
