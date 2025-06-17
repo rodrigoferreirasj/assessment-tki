@@ -16,15 +16,15 @@ interface TKIQuestionDisplayProps {
 }
 
 const scoreOptions = [
-  { value: 1, label: "Nunca" },
-  { value: 2, label: "Raramente" },
-  { value: 3, label: "Às vezes" },
-  { value: 4, label: "Com frequência" },
-  { value: 5, label: "Habitualmente" },
+  { value: 1, label: "Nunca ou Raramente" },
+  { value: 2, label: "Ocasionalmente" },
+  { value: 3, label: "Frequentemente" },
+  { value: 4, label: "Geralmente" },
+  { value: 5, label: "Sempre ou Quase Sempre" },
 ];
 
 export function TKIQuestionDisplay({ question, questionNumber, totalQuestions, onAnswer }: TKIQuestionDisplayProps) {
-  const [selectedValue, setSelectedValue] = useState<number>(3); // Default to 'Às vezes'
+  const [selectedValue, setSelectedValue] = useState<number>(3); // Default to 'Frequentemente'
 
   // Reset slider to default when question changes
   useEffect(() => {
@@ -37,7 +37,7 @@ export function TKIQuestionDisplay({ question, questionNumber, totalQuestions, o
 
   const getCurrentScoreLabel = () => {
     const option = scoreOptions.find(opt => opt.value === selectedValue);
-    return option ? option.label : "Às vezes";
+    return option ? option.label : "Frequentemente";
   };
 
   return (

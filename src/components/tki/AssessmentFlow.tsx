@@ -8,6 +8,7 @@ import { TKIQuestionDisplay } from './TKIQuestionDisplay';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 
 export function AssessmentFlow() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -57,6 +58,26 @@ export function AssessmentFlow() {
 
   return (
     <div className="flex flex-col items-center w-full space-y-8">
+      {currentQuestionIndex === 0 && (
+         <Card className="w-full max-w-2xl shadow-lg">
+          <CardHeader>
+            <CardTitle className="font-headline text-2xl text-primary">Inventário de Estilos de Conflito (IEC-50)</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-foreground/80">
+            <p>Este questionário foi desenhado para ajudar você a entender como reage em situações de conflito. Pense em como você se comporta tipicamente em situações de desacordo, seja no trabalho, em casa ou com amigos.</p>
+            <p>Para cada uma das 50 afirmações abaixo, avalie com que frequência ela descreve sua atitude, usando a seguinte escala:</p>
+            <ul className="list-disc list-inside pl-4 space-y-1">
+              <li><span className="font-semibold">1 = Nunca ou Raramente</span></li>
+              <li><span className="font-semibold">2 = Ocasionalmente</span></li>
+              <li><span className="font-semibold">3 = Frequentemente</span></li>
+              <li><span className="font-semibold">4 = Geralmente</span></li>
+              <li><span className="font-semibold">5 = Sempre ou Quase Sempre</span></li>
+            </ul>
+            <p className="pt-2">Não há respostas "certas" ou "erradas". A honestidade é a chave para um resultado útil.</p>
+          </CardContent>
+        </Card>
+      )}
+
       <div className="w-full max-w-2xl">
         <div className="flex justify-between items-center mb-2">
           <Button variant="ghost" size="sm" onClick={() => router.push('/')} className="text-foreground/70 hover:text-primary">
