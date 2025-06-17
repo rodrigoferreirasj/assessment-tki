@@ -5,7 +5,7 @@ import { type TKIScores, TKI_MODES, type TKIMode } from '@/lib/tki-definitions';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Sparkles, Info } from 'lucide-react';
-import { ModeIcon, getModeDetails } from './ModeDisplayIcons'; // Ensure getModeDetails is exported and used
+import { ModeIcon, getModeDetails } from './ModeDisplayIcons'; 
 import { cn } from '@/lib/utils';
 
 interface TKIInsightsDisplayProps {
@@ -13,11 +13,10 @@ interface TKIInsightsDisplayProps {
 }
 
 export function TKIInsightsDisplay({ scores }: TKIInsightsDisplayProps) {
-  // Calculate max score based on raw scores, not percentages
-  const rawScores = Object.values(scores);
-  const maxRawScore = Math.max(...rawScores);
+  const rawScoresValues = Object.values(scores);
+  const maxRawScore = Math.max(...rawScoresValues);
+  const totalAchievedScore = rawScoresValues.reduce((sum, score) => sum + score, 0);
   
-  // Find dominant modes based on maxRawScore
   const dominantModes = TKI_MODES.filter(mode => scores[mode.key] === maxRawScore && maxRawScore > 0);
 
   return (
@@ -34,15 +33,16 @@ export function TKIInsightsDisplay({ scores }: TKIInsightsDisplayProps) {
       <CardContent>
         {dominantModes.length > 0 ? (
           dominantModes.map(mode => {
-            const modeDetails = getModeDetails(mode.key); // Get full details including color
+            const modeDetails = getModeDetails(mode.key); 
+            const percentage = totalAchievedScore > 0 ? Math.round((scores[mode.key] / totalAchievedScore) * 100) : 0;
             return (
               <Card key={mode.key} className="mb-6 shadow-md bg-card/80">
                 <CardHeader>
                   <CardTitle className={cn("text-xl flex items-center gap-2", modeDetails?.colorClass)}>
-                    <ModeIcon modeKey={mode.key} className="h-6 w-6" /> {/* Icon will inherent color from modeDetails.colorClass via ModeIcon */}
+                    <ModeIcon modeKey={mode.key} className="h-6 w-6" /> 
                     {mode.label}
                   </CardTitle>
-                  <CardDescription>Sua Pontuação: {scores[mode.key]}</CardDescription>
+                  <CardDescription>Seu Percentual: {percentage}% (Pontuação Bruta: {scores[mode.key]})</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3 text-sm">
                   <div>
@@ -79,17 +79,18 @@ export function TKIInsightsDisplay({ scores }: TKIInsightsDisplayProps) {
                 Entendendo Todos os Modos TKI
             </h3>
             <p className="text-sm text-foreground/70 mb-6">
-              Cada pessoa utiliza uma combinação de todos os cinco modos de conflito. Conhecer todos eles pode ajudá-lo a escolher o modo mais apropriado para diferentes situações. Abaixo estão as descrições de cada modo e sua pontuação nesta avaliação:
+              Cada pessoa utiliza uma combinação de todos os cinco modos de conflito. Conhecer todos eles pode ajudá-lo a escolher o modo mais apropriado para diferentes situações. Abaixo estão as descrições de cada modo e seu percentual nesta avaliação:
             </p>
             <div className="space-y-4">
               {TKI_MODES.map(mode => {
                  const modeDetails = getModeDetails(mode.key);
+                 const percentage = totalAchievedScore > 0 ? Math.round((scores[mode.key] / totalAchievedScore) * 100) : 0;
                  return (
                    <Card key={mode.key} className="bg-card/50">
                       <CardHeader className="pb-2">
                           <CardTitle className={cn("text-md flex items-center gap-2", modeDetails?.colorClass)}>
                               <ModeIcon modeKey={mode.key} className="h-5 w-5" />
-                              {mode.label} (Sua Pontuação: {scores[mode.key]})
+                              {mode.label} (Seu Percentual: {percentage}%)
                           </CardTitle>
                       </CardHeader>
                       <CardContent>

@@ -52,10 +52,21 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
         )}
         style={{ borderColor: mode.rawColor, ...dominantBgStyle, width: '200px', height: '150px' }}
       >
-        <span className="text-[10px] sm:text-xs font-semibold uppercase" style={{ color: mode.rawColor }}>
+        <span className={cn(
+            "text-[10px] sm:text-xs font-semibold uppercase",
+            isDominant ? "text-white" : ""
+          )} 
+          style={isDominant ? {} : { color: mode.rawColor }}
+        >
           {mode.label}
         </span>
-        <span className="text-lg sm:text-xl font-bold mt-1 text-foreground">{mode.percentage}%</span>
+        <span className={cn(
+            "text-lg sm:text-xl font-bold mt-1",
+            isDominant ? "text-white" : "text-foreground"
+          )}
+        >
+          {mode.percentage}%
+        </span>
       </div>
     );
   };
@@ -66,13 +77,12 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
         <CardTitle className="font-headline text-2xl text-primary">Seu Perfil TKI Visualizado</CardTitle>
         <CardDescription>
           Seu estilo de lidar com conflitos no modelo Thomas-Kilmann. Os valores indicam o percentual de cada modo em relação ao seu perfil total.
-          O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento.
+          O(s) modo(s) com maior percentual é(são) destacado(s) com preenchimento e texto em branco.
         </CardDescription>
       </CardHeader>
       <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[750px]">
-        <div className="relative" style={{ width: 'calc(520px + 100px)', height: 'calc(630px + 100px)' }}> {/* Increased width and height for axes spacing */}
+        <div className="relative" style={{ width: 'calc(520px + 100px)', height: 'calc(630px + 100px)' }}>
           
-          {/* Assertiveness Axis Elements */}
           <div className="absolute top-[290px] left-[-47px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none">
             ASSERTIVENESS
           </div>
@@ -82,10 +92,8 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           <div className="absolute top-[calc(2.5rem+300px+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none">
             UNASSERTIVE
           </div>
-          {/* Vertical line is 50px to the left of mode boxes */}
           <div className="absolute top-[2.5rem] left-[calc(18px+50px)] h-[450px] w-0.5 bg-foreground"></div>
 
-          {/* Cooperativeness Axis Elements */}
           <div className="absolute bottom-[calc(1rem+50px)] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none">
             COOPERATIVENESS
           </div>
@@ -95,12 +103,9 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           <div className="absolute bottom-[calc(3.5rem+50px)] left-[calc(3rem+20px+50px+300px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none">
             COOPERATIVE
           </div>
-           {/* Horizontal line is 50px below mode boxes */}
           <div className="absolute top-[calc(2.5rem+450px+50px)] left-[calc(3rem+20px+50px)] w-[400px] h-0.5 bg-foreground"></div>
           
-          {/* Matrix Content Area (400px width, 450px height for boxes) - Shifted 50px right for axis space */}
           <div className="absolute top-[2.5rem] left-[calc(3rem+20px+50px)] w-[400px] h-[450px]">
-            {/* Top Row */}
             <div className="absolute top-0 left-0">
               <ModeBox modeKey="competing" />
             </div>
@@ -108,12 +113,10 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
               <ModeBox modeKey="collaborating" />
             </div>
 
-            {/* Middle Layer - Compromising */}
             <div className="absolute top-[150px] left-[100px]">
               <ModeBox modeKey="compromising" />
             </div>
             
-            {/* Bottom Row */}
             <div className="absolute top-[300px] left-0">
               <ModeBox modeKey="avoiding" />
             </div>
@@ -126,4 +129,3 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     </Card>
   );
 }
-
