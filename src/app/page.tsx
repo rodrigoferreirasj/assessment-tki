@@ -9,6 +9,7 @@ import { AppHeader } from "@/components/tki/Header";
 import Link from "next/link";
 import { ArrowRight, BarChart3, Lightbulb, Puzzle } from "lucide-react";
 import { UserDataModal } from '@/components/tki/UserDataModal';
+import { cn } from '@/lib/utils';
 
 export default function WelcomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -80,7 +81,10 @@ export default function WelcomePage() {
             </CardContent>
           </Card>
         </section>
-        <footer className="mt-12 text-center text-foreground/60 text-sm">
+        <footer className={cn(
+          "mt-12 text-center text-foreground/60 text-sm",
+          "print:hidden"
+          )}>
             <p>&copy; {new Date().getFullYear()} TKI Insights. Todos os direitos reservados.</p>
             <p className="mt-1">Baseado no Thomas-Kilmann Conflict Mode Instrument.</p>
         </footer>

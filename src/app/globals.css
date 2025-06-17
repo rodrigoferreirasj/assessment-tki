@@ -9,97 +9,98 @@ body {
 
 @layer base {
   :root {
-    --background: 210 33% 95%; /* Light Grey #F0F4F8 */
-    --foreground: 210 10% 23%; /* Darker grey for text */
+    --background: 220 20% 97%; /* Light Grayish Blue #F5F7FA - Placeholder, will be overridden */
+    --foreground: 250 15% 23%; /* Dark Purple #322E46 */
 
-    --card: 210 33% 100%; /* White */
-    --card-foreground: 210 10% 23%;
+    --card: 0 0% 100%; /* White #FFFCFA */
+    --card-foreground: 250 15% 23%; /* Dark Purple #322E46 */
 
-    --popover: 210 33% 100%;
-    --popover-foreground: 210 10% 23%;
+    --popover: 0 0% 100%; /* White #FFFCFA */
+    --popover-foreground: 250 15% 23%; /* Dark Purple #322E46 */
 
-    --primary: 207 82% 68%; /* Soft Blue #64B5F6 */
-    --primary-foreground: 207 80% 15%; /* Dark Blue for text on primary */
+    --primary: 257 35% 32%; /* Dark Purple #483670 */
+    --primary-foreground: 0 0% 98%; /* White #FFFCFA (using a more standard light color) */
 
-    --secondary: 210 30% 90%; /* Slightly darker grey than background */
-    --secondary-foreground: 210 10% 23%;
+    --secondary: 220 16% 93%; /* Lighter Gray #E9ECEF - Placeholder */
+    --secondary-foreground: 250 15% 23%; /* Dark Purple #322E46 */
 
-    --muted: 210 30% 90%;
-    --muted-foreground: 210 15% 45%; /* Lighter grey text */
+    --muted: 220 16% 93%; /* Lighter Gray #E9ECEF - Placeholder */
+    --muted-foreground: 250 15% 45%; /* Lighter version of Dark Purple */
 
-    --accent: 127 36% 71%; /* Light Green #A5D6A7 */
-    --accent-foreground: 127 60% 18%; /* Dark Green for text on accent */
+    --accent: 251 38% 43%; /* Medium Purple #554696 */
+    --accent-foreground: 0 0% 98%; /* White #FFFCFA */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 72% 51%; /* Standard Red */
+    --destructive-foreground: 0 0% 98%; /* Light color for text on destructive */
 
-    --border: 210 20% 85%; /* Grey border */
-    --input: 210 20% 90%; /* Input background */
-    --ring: 207 82% 68%; /* Primary color for rings */
+    --border: 220 15% 88%; /* Gray border #DDE1E6 - Placeholder */
+    --input: 220 15% 93%; /* Light Gray for Input background #E9ECEF - Placeholder */
+    --ring: 251 38% 43%; /* Medium Purple #554696 for rings */
 
-    /* Updated Chart Colors */
-    --chart-1: 50 80% 50%; /* Dark Yellow for Competição */
-    --chart-2: 39 90% 55%; /* Orange for Colaboração */
-    --chart-3: 330 80% 65%; /* Pink for Compromisso */
-    --chart-4: 300 70% 60%; /* Magenta for Fuga/Evitação */
-    --chart-5: 280 65% 60%; /* Soft Purple for Acomodação (remains) */
+    /* Chart Colors - Keeping previous definitions as they are specific to TKI modes */
+    --chart-1: 50 80% 50%;   /* Dark Yellow for Competição */
+    --chart-2: 39 90% 55%;   /* Orange for Colaboração */
+    --chart-3: 330 80% 65%;  /* Pink for Compromisso */
+    --chart-4: 300 70% 60%;  /* Magenta for Fuga/Evitação */
+    --chart-5: 280 65% 60%;  /* Soft Purple for Acomodação */
     
     --radius: 0.5rem;
 
-    --sidebar-background: 210 33% 98%;
-    --sidebar-foreground: 210 10% 26.1%;
-    --sidebar-primary: 207 82% 68%;
-    --sidebar-primary-foreground: 207 80% 15%;
-    --sidebar-accent: 210 30% 92%;
-    --sidebar-accent-foreground: 210 10% 23%;
-    --sidebar-border: 210 20% 88%;
-    --sidebar-ring: 207 82% 68%;
+    /* Sidebar specific colors - can be adjusted or removed if sidebar not used */
+    --sidebar-background: 250 15% 20%; /* Slightly darker than foreground for a deep purple sidebar */
+    --sidebar-foreground: 30 100% 95%; /* Light text for sidebar */
+    --sidebar-primary: 251 38% 50%; /* Brighter purple for sidebar primary elements */
+    --sidebar-primary-foreground: 30 100% 99%;
+    --sidebar-accent: 257 35% 32%; /* Primary purple as accent in sidebar */
+    --sidebar-accent-foreground: 30 100% 99%;
+    --sidebar-border: 250 15% 28%;
+    --sidebar-ring: 251 38% 50%;
   }
 
   .dark {
-    --background: 210 20% 12%; /* Dark Grey-Blue */
-    --foreground: 210 33% 95%; /* Light Grey text */
+    --background: 250 15% 15%; /* Darkest Purple/Almost Black #211F2B */
+    --foreground: 30 100% 97%; /* Off-white #FDFBF9 */
 
-    --card: 210 20% 16%; 
-    --card-foreground: 210 33% 95%;
+    --card: 257 35% 20%; /* Dark Purple #2D2340 */
+    --card-foreground: 30 100% 97%; /* Off-white #FDFBF9 */
 
-    --popover: 210 20% 12%;
-    --popover-foreground: 210 33% 95%;
+    --popover: 250 15% 12%; /* Even Darker popover */
+    --popover-foreground: 30 100% 97%;
 
-    --primary: 207 82% 68%; /* Soft Blue */
-    --primary-foreground: 207 80% 15%; /* Dark Blue text */
+    --primary: 190 57% 59%; /* Cyan #50BED0 from palette */
+    --primary-foreground: 250 15% 15%; /* Darkest Purple #211F2B for text on cyan */
 
-    --secondary: 210 20% 20%; 
-    --secondary-foreground: 210 33% 95%;
+    --secondary: 257 35% 25%; /* Darker shade of card */
+    --secondary-foreground: 30 100% 97%;
 
-    --muted: 210 20% 20%;
-    --muted-foreground: 210 25% 65%;
+    --muted: 257 35% 25%;
+    --muted-foreground: 30 100% 70%; /* Muted off-white */
 
-    --accent: 127 36% 71%; /* Light Green */
-    --accent-foreground: 127 60% 18%; /* Dark Green text */
+    --accent: 46 55% 66%; /* Gold #D2BC7F from palette */
+    --accent-foreground: 250 15% 15%; /* Darkest Purple for text on gold */
     
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 210 20% 30%;
-    --input: 210 20% 25%;
-    --ring: 207 82% 68%;
+    --border: 257 30% 28%; /* #3C2D55 */
+    --input: 257 30% 25%; /* #34274A */
+    --ring: 46 55% 66%; /* Gold #D2BC7F */
 
-    /* Updated Chart Colors for Dark Mode */
-    --chart-1: 50 75% 45%;   /* Dark Yellow for Competição */
-    --chart-2: 39 80% 50%;   /* Orange for Colaboração */
-    --chart-3: 330 70% 60%;  /* Pink for Compromisso */
-    --chart-4: 300 65% 55%;  /* Magenta for Fuga/Evitação */
-    --chart-5: 280 60% 55%;  /* Soft Purple for Acomodação (remains) */
+    /* Chart Colors for Dark Mode - Adjusted for visibility */
+    --chart-1: 50 75% 55%;   /* Yellow */
+    --chart-2: 39 80% 60%;   /* Orange */
+    --chart-3: 330 70% 70%;  /* Pink */
+    --chart-4: 300 65% 65%;  /* Magenta */
+    --chart-5: 280 60% 65%;  /* Purple */
 
-    --sidebar-background: 210 20% 10%;
-    --sidebar-foreground: 210 33% 92%;
-    --sidebar-primary: 207 82% 68%;
-    --sidebar-primary-foreground: 207 80% 15%;
-    --sidebar-accent: 210 20% 15%;
-    --sidebar-accent-foreground: 210 33% 95%;
-    --sidebar-border: 210 20% 25%;
-    --sidebar-ring: 207 82% 68%;
+    --sidebar-background: 250 15% 10%;
+    --sidebar-foreground: 30 100% 92%;
+    --sidebar-primary: 190 57% 59%;
+    --sidebar-primary-foreground: 250 15% 15%;
+    --sidebar-accent: 46 55% 66%;
+    --sidebar-accent-foreground: 250 15% 15%;
+    --sidebar-border: 250 15% 18%;
+    --sidebar-ring: 46 55% 66%;
   }
 }
 
@@ -118,6 +119,10 @@ body {
   }
   body {
     font-size: 10pt; /* Adjust base font size for print */
+    --background: 0 0% 100% !important; /* White background for print */
+    --foreground: 0 0% 0% !important; /* Black text for print */
+    background-color: hsl(var(--background)) !important;
+    color: hsl(var(--foreground)) !important;
   }
   header, footer {
     display: none !important;
@@ -134,8 +139,42 @@ body {
   .card, .shadow-xl, .shadow-md {
     box-shadow: none !important;
     border: 1px solid #ccc !important; /* Simple border for print */
+    background-color: hsl(0 0% 100%) !important; /* Ensure cards are white */
+    color: hsl(0 0% 0%) !important; /* Ensure card text is black */
   }
-  button {
-    display: none !important; /* Hide all buttons by default, show specific if needed */
+
+  /* Ensure text in specific components is black for print */
+  .card-title, .card-description, .card-content, p, span, div, h1, h2, h3, h4, h5, h6 {
+    color: hsl(0 0% 0%) !important;
   }
+  /* Make TKI Matrix text black and borders visible */
+  .TKIMatrixDisplay__ModeBox span {
+     color: hsl(0 0% 0%) !important;
+  }
+  .TKIMatrixDisplay__ModeBox--dominant span {
+    color: hsl(0 0% 100%) !important; /* White text for dominant box text */
+  }
+  .TKIMatrixDisplay__ModeBox {
+    background-color: transparent !important; /* Remove fill for dominant box on print */
+  }
+   .TKIMatrixDisplay__ModeBox--dominant { /* Style dominant box for print specifically if needed, e.g. a gray fill */
+    background-color: #e0e0e0 !important; /* Light gray fill for dominant box on print */
+  }
+  .TKIMatrixDisplay__AxisLabel {
+    color: hsl(0 0% 0%) !important;
+  }
+  .TKIMatrixDisplay__AxisLine {
+    background-color: hsl(0 0% 0%) !important;
+  }
+}
+
+/* Custom class for TKI Matrix for print styling if needed */
+.TKIMatrixDisplay__ModeBox {
+  /* Base styles if any */
+}
+.TKIMatrixDisplay__AxisLabel {
+  /* Base styles if any */
+}
+.TKIMatrixDisplay__AxisLine {
+  /* Base styles if any */
 }
