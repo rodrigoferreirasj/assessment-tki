@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Loader2, ArrowLeft, RefreshCw, Printer } from "lucide-react";
 import { useSearchParams } from 'next/navigation'; // Import useSearchParams
+import { cn } from "@/lib/utils";
 
 // This is a Client Component that uses the searchParams
 function ResultsContentWrapper() {
@@ -50,7 +51,7 @@ function ResultsContentWrapper() {
   return (
     <div className="space-y-8">
       {duration && (
-        <p className="text-sm text-center text-foreground/60">
+        <p className="text-sm text-center text-foreground/60 print:hidden">
           Tempo para completar a avaliação: {duration} segundos.
         </p>
       )}
@@ -86,7 +87,7 @@ export default function ResultsPage() {
       <main className="flex-grow container mx-auto px-4 py-8 md:py-12">
         {/* Suspense needs to wrap a component that uses the hook, not the page itself directly if page is server component */}
         <Suspense fallback={
-          <div className="flex items-center justify-center min-h-[400px] space-x-2 text-foreground/70">
+          <div className="flex items-center justify-center min-h-[400px] space-x-2 text-foreground/70 print:hidden">
             <Loader2 className="h-12 w-12 animate-spin text-primary" />
             <p className="text-xl">Carregando resultados...</p>
           </div>
@@ -94,7 +95,10 @@ export default function ResultsPage() {
           <ResultsContentWrapper />
         </Suspense>
       </main>
-      <footer className="py-6 text-center text-foreground/60 text-sm border-t border-border/50 print:hidden">
+      <footer className={cn(
+        "py-6 text-center text-foreground/60 text-sm border-t border-border/50",
+        "print:hidden"
+      )}>
         <p>&copy; {new Date().getFullYear()} TKI Insights. Todos os direitos reservados.</p>
       </footer>
     </>
