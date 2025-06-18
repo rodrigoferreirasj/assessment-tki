@@ -10,6 +10,19 @@ interface TKIMatrixDisplayProps {
   scores: TKIScores;
 }
 
+// Define constants for graph layout to ensure consistency
+const GRAPH_AREA_TOP_OFFSET = 80; // Space above the graph boxes for labels/padding
+const GRAPH_AREA_LEFT_OFFSET = 100; // Space to the left of graph boxes for labels/padding
+const GRAPH_BOXES_WIDTH = 400; // Total width of the 2x2 grid of boxes
+const GRAPH_BOXES_HEIGHT = 450; // Total height of the 3 rows of boxes
+const BOX_WIDTH = GRAPH_BOXES_WIDTH / 2;
+const BOX_HEIGHT = GRAPH_BOXES_HEIGHT / 3;
+
+const AXIS_LABEL_OFFSET_MAJOR = 60; // How far the main axis titles (Assertiveness, Cooperativeness) are from the graph
+const AXIS_LABEL_OFFSET_MINOR = 30; // How far the minor axis titles (Assertive, Uncooperative) are from the graph
+const AXIS_LINE_THICKNESS = 'w-0.5'; // For Y-axis
+const AXIS_LINE_THICKNESS_H = 'h-0.5'; // For X-axis
+
 export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
   const totalAchievedScore = Object.values(scores).reduce((sum, score) => sum + score, 0);
   
@@ -36,12 +49,10 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
   const ModeBox = ({ modeKey, className }: { modeKey: TKIProfileKey; className?: string }) => {
     const mode = getMode(modeKey);
     const isDominant = mode.percentage === maxPercentage && maxPercentage > 0;
-    // Use a lighter, more transparent version for the dominant box fill for better text contrast
     const dominantBgStyle = isDominant 
       ? { backgroundColor: mode.rawColor.replace('hsl(', 'hsla(').replace(')', ', 0.15)') } 
       : {};
     const textColorClass = isDominant ? 'text-white' : 'text-foreground';
-
 
     return (
       <div
@@ -50,19 +61,24 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
           className,
           isDominant ? 'TKIMatrixDisplay__ModeBox--dominant' : ''
         )}
-        style={{ borderColor: mode.rawColor, ...dominantBgStyle, width: '200px', height: '150px' }}
+        style={{ 
+          borderColor: mode.rawColor, 
+          ...dominantBgStyle, 
+          width: `${BOX_WIDTH}px`, 
+          height: `${BOX_HEIGHT}px` 
+        }}
       >
         <span className={cn(
             "text-[10px] sm:text-xs font-semibold uppercase",
-            isDominant ? 'text-white' : '' // Text color for label based on dominance
+            isDominant ? 'text-white' : ''
           )} 
-          style={isDominant ? {} : { color: mode.rawColor }} // Explicit color for non-dominant for high contrast with white card
+          style={isDominant ? {} : { color: mode.rawColor }}
         >
           {mode.label}
         </span>
         <span className={cn(
             "text-lg sm:text-xl font-bold mt-1",
-            textColorClass // Use determined text color for percentage
+            textColorClass
           )}
         >
           {mode.percentage}%
@@ -71,6 +87,10 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     );
   };
   
+  // Calculate total dimensions for the relative container based on offsets and graph size
+  const relativeContainerWidth = GRAPH_AREA_LEFT_OFFSET + GRAPH_BOXES_WIDTH + AXIS_LABEL_OFFSET_MINOR + 20; // Added some padding on right
+  const relativeContainerHeight = GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MAJOR + 20; // Added some padding on bottom
+
   return (
     <Card className="w-full shadow-xl overflow-hidden">
       <CardHeader>
@@ -81,46 +101,125 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
         </CardDescription>
       </CardHeader>
       <CardContent className="p-6 sm:p-8 flex justify-center items-center min-h-[750px]">
-        <div className="relative" style={{ width: 'calc(400px + 100px + 50px)', height: 'calc(450px + 100px + 50px + 50px)' }}>
+        <div 
+            className="relative" 
+            style={{ 
+              width: `${relativeContainerWidth}px`, 
+              height: `${relativeContainerHeight}px` 
+            }}
+        >
           
-          <div className="absolute top-[290px] left-[-47px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel">
+          {/* Y-Axis Labels and Line */}
+          <div 
+            className="absolute transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
+            style={{ 
+              top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT / 2}px`, 
+              left: `${GRAPH_AREA_LEFT_OFFSET - AXIS_LABEL_OFFSET_MAJOR}px` 
+            }}
+          >
             ASSERTIVENESS
           </div>
-          <div className="absolute top-[calc(2.5rem+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel">
+          <div 
+            className="absolute transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
+            style={{ 
+              top: `${GRAPH_AREA_TOP_OFFSET + BOX_HEIGHT / 2}px`, 
+              left: `${GRAPH_AREA_LEFT_OFFSET - AXIS_LABEL_OFFSET_MINOR}px`
+            }}
+          >
             ASSERTIVE
           </div>
-          <div className="absolute top-[calc(2.5rem+300px+75px)] left-[3px] transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel">
+          <div 
+            className="absolute transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
+            style={{ 
+              top: `${GRAPH_AREA_TOP_OFFSET + BOX_HEIGHT * 2 + BOX_HEIGHT / 2}px`, 
+              left: `${GRAPH_AREA_LEFT_OFFSET - AXIS_LABEL_OFFSET_MINOR}px`
+            }}
+          >
             UNASSERTIVE
           </div>
-          <div className="absolute top-[calc(2.5rem+50px)] left-[calc(18px+50px)] h-[450px] w-0.5 bg-foreground TKIMatrixDisplay__AxisLine"></div>
+          <div 
+            className={cn("absolute bg-foreground TKIMatrixDisplay__AxisLine", AXIS_LINE_THICKNESS)}
+            style={{
+              top: `${GRAPH_AREA_TOP_OFFSET}px`,
+              left: `${GRAPH_AREA_LEFT_OFFSET}px`,
+              height: `${GRAPH_BOXES_HEIGHT}px`
+            }}
+          ></div>
 
-          <div className="absolute bottom-[calc(1rem+50px)] left-1/2 -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel">
+          {/* X-Axis Labels and Line */}
+          <div 
+            className="absolute -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
+            style={{ 
+              top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MAJOR - 10}px`, // Adjusted for better spacing
+              left: `${GRAPH_AREA_LEFT_OFFSET + GRAPH_BOXES_WIDTH / 2}px`
+            }}
+          >
             COOPERATIVENESS
           </div>
-          <div className="absolute bottom-[calc(3.5rem+50px)] left-[calc(3rem+20px+50px+100px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel">
+           <div 
+            className="absolute -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
+            style={{ 
+              top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MINOR - 5}px`, // Adjusted for better spacing
+              left: `${GRAPH_AREA_LEFT_OFFSET + BOX_WIDTH / 2}px`
+            }}
+          >
             UNCOOPERATIVE
           </div>
-          <div className="absolute bottom-[calc(3.5rem+50px)] left-[calc(3rem+20px+50px+300px)] -translate-x-1/2 text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel">
+          <div 
+            className="absolute -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
+            style={{ 
+              top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MINOR - 5}px`, // Adjusted for better spacing
+              left: `${GRAPH_AREA_LEFT_OFFSET + BOX_WIDTH + BOX_WIDTH / 2}px`
+            }}
+          >
             COOPERATIVE
           </div>
-          <div className="absolute top-[calc(2.5rem+450px+50px)] left-[calc(3rem+20px+50px)] w-[400px] h-0.5 bg-foreground TKIMatrixDisplay__AxisLine"></div>
+          <div 
+            className={cn("absolute bg-foreground TKIMatrixDisplay__AxisLine", AXIS_LINE_THICKNESS_H)}
+            style={{
+              top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT}px`,
+              left: `${GRAPH_AREA_LEFT_OFFSET}px`,
+              width: `${GRAPH_BOXES_WIDTH}px`
+            }}
+          ></div>
           
-          <div className="absolute top-[calc(2.5rem+50px)] left-[calc(3rem+20px+50px)] w-[400px] h-[450px]">
+          {/* Graph Boxes Container */}
+          <div 
+            className="absolute"
+            style={{
+              top: `${GRAPH_AREA_TOP_OFFSET}px`,
+              left: `${GRAPH_AREA_LEFT_OFFSET}px`,
+              width: `${GRAPH_BOXES_WIDTH}px`,
+              height: `${GRAPH_BOXES_HEIGHT}px`
+            }}
+          >
             <div className="absolute top-0 left-0">
               <ModeBox modeKey="competing" />
             </div>
-            <div className="absolute top-0 left-[200px]">
+            <div 
+              className="absolute top-0"
+              style={{ left: `${BOX_WIDTH}px` }}
+            >
               <ModeBox modeKey="collaborating" />
             </div>
 
-            <div className="absolute top-[150px] left-[100px]">
+            <div 
+              className="absolute"
+              style={{ top: `${BOX_HEIGHT}px`, left: `${BOX_WIDTH / 2}px` }}
+            >
               <ModeBox modeKey="compromising" />
             </div>
             
-            <div className="absolute top-[300px] left-0">
+            <div 
+              className="absolute"
+              style={{ top: `${BOX_HEIGHT * 2}px`, left: `0px` }}
+            >
               <ModeBox modeKey="avoiding" />
             </div>
-            <div className="absolute top-[300px] left-[200px]">
+            <div 
+              className="absolute"
+              style={{ top: `${BOX_HEIGHT * 2}px`, left: `${BOX_WIDTH}px` }}
+            >
               <ModeBox modeKey="accommodating" />
             </div>
           </div>
@@ -129,4 +228,3 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
     </Card>
   );
 }
-
