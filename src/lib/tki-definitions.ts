@@ -16,6 +16,7 @@ export interface TKIMode {
   description: string; // Main description from "Descrição dos Estilos"
   Icon: (props: LucideProps) => JSX.Element;
   colorClass: string;
+  chartColorVar: string; // CSS variable for chart background
   animal: string;      // e.g., "O Tubarão"
   lema: string;        // e.g., "Do meu jeito ou nada feito."
   quandoUtil: string;
@@ -29,6 +30,7 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Você vê o conflito como uma competição a ser vencida. É assertivo e não cooperativo, focado em seus próprios interesses, muitas vezes à custa dos outros.',
     Icon: Target,
     colorClass: 'text-red-500',
+    chartColorVar: '--chart-1',
     animal: 'O Tubarão',
     lema: "Do meu jeito ou nada feito.",
     quandoUtil: "Em emergências que exigem ação rápida e decisiva; quando você sabe que está certo sobre questões importantes; para se proteger de pessoas que se aproveitam de comportamentos não competitivos.",
@@ -40,6 +42,7 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Você vê o conflito como um problema a ser resolvido em conjunto. É assertivo e cooperativo, buscando uma solução "ganha-ganha" que satisfaça plenamente todas as partes.',
     Icon: UsersRound,
     colorClass: 'text-blue-500',
+    chartColorVar: '--chart-2',
     animal: 'A Coruja',
     lema: "Duas cabeças pensam melhor que uma.",
     quandoUtil: "Quando os interesses de ambos os lados são muito importantes para serem comprometidos; para obter comprometimento de todos; para construir e fortalecer relacionamentos.",
@@ -51,6 +54,7 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Você busca uma solução rápida e prática que satisfaça parcialmente ambos os lados. Envolve encontrar um meio-termo, onde cada um cede um pouco.',
     Icon: GitMerge,
     colorClass: 'text-yellow-500',
+    chartColorVar: '--chart-3',
     animal: 'A Raposa',
     lema: "Vamos rachar a diferença.",
     quandoUtil: "Quando as metas são importantes, mas não valem o esforço de uma colaboração mais intensa; para chegar a acordos temporários sobre questões complexas; como um plano B quando a competição ou colaboração falham.",
@@ -62,6 +66,7 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Você se afasta do conflito, adia ou simplesmente se retira. É um estilo não assertivo e não cooperativo.',
     Icon: ShieldOff,
     colorClass: 'text-gray-500',
+    chartColorVar: '--chart-4',
     animal: 'A Tartaruga',
     lema: "Deixo para resolver depois (ou nunca).",
     quandoUtil: "Quando o problema é trivial ou sem importância; quando você não tem chance de vencer; quando o custo do confronto supera os benefícios da resolução; para permitir que as pessoas se acalmem.",
@@ -73,6 +78,7 @@ export const TKI_MODES: TKIMode[] = [
     description: 'Você cede aos interesses da outra parte, muitas vezes negligenciando os seus. É um estilo não assertivo, mas altamente cooperativo.',
     Icon: Accessibility,
     colorClass: 'text-green-500',
+    chartColorVar: '--chart-5',
     animal: 'O Urso de Pelúcia',
     lema: "Pode ser do seu jeito, não tem problema.",
     quandoUtil: "Quando você percebe que está errado; quando a questão é muito mais importante para a outra pessoa; para construir \"créditos sociais\" para o futuro; para preservar a harmonia.",
@@ -151,3 +157,4 @@ export const INITIAL_SCORES: TKIScores = {
   avoiding: 0,
   accommodating: 0,
 };
+
