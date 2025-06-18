@@ -72,12 +72,12 @@ export default function WelcomePage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Lightbulb className="h-6 w-6 text-accent" />
-                Insights Detalhados
+                Entenda os Estilos TKI
               </CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-foreground/70">
-                Receba descrições e dicas para entender melhor seu estilo e como usá-lo de forma eficaz.
+                Conheça as características, vantagens e desvantagens de cada um dos cinco estilos de resolução de conflitos.
               </p>
             </CardContent>
           </Card>
