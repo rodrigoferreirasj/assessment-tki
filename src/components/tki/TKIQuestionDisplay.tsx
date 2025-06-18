@@ -48,7 +48,6 @@ export function TKIQuestionDisplay({
     if (selectedValue !== null) {
       onAnswer(selectedValue);
     }
-    // Consider adding a visual cue if selectedValue is null, though it defaults to 3.
   };
 
   return (
@@ -66,18 +65,18 @@ export function TKIQuestionDisplay({
         <div className="text-sm text-muted-foreground text-center mb-1">
           Selecione a frequência que melhor descreve sua atitude:
         </div>
-        <div className="grid grid-cols-5 gap-2"> {/* Changed from grid-cols-1 sm:grid-cols-5 */}
+        <div className="grid grid-cols-5 gap-2">
           {scoreOptions.map((option) => (
             <Button
               key={option.value}
               variant={selectedValue === option.value ? "default" : "outline"}
               onClick={() => handleSelectScore(option.value)}
               className={cn(
-                "w-full h-auto py-3 px-2 text-xs sm:text-sm leading-tight text-center justify-center flex flex-col",
+                "w-full py-2 px-1 text-xs leading-tight text-center justify-center flex flex-col min-h-[80px]", 
                 selectedValue === option.value ? "ring-2 ring-primary ring-offset-2" : ""
               )}
             >
-              <span className="font-semibold text-base block mb-1">{option.value}</span>
+              <span className="font-semibold text-lg block mb-0.5">{option.value}</span>
               {option.label}
             </Button>
           ))}
@@ -105,5 +104,3 @@ export function TKIQuestionDisplay({
     </Card>
   );
 }
-
-    
