@@ -24,13 +24,27 @@ import {
 import { Input } from "@/components/ui/input";
 import { useUser, type UserData } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
+import emailjs from '@emailjs/browser';
+import { useToast } from "@/hooks/use-toast";
+
 
 const userDataSchema = z.object({
   fullName: z.string().min(3, { message: "Nome completo é obrigatório (mínimo 3 caracteres)." }),
-  company: z.string().min(2, { message: "Empresa é obrigatória (mínimo 2 caracteres)." }),
-  position: z.string().min(2, { message: "Cargo é obrigatório (mínimo 2 caracteres)." }),
+  company: z.preprocess(
+    (val) => (val === "" ? undefined : String(val).trim() === "" ? undefined : val),
+    z.string().min(2, { message: "Empresa deve ter pelo menos 2 caracteres, se informada." }).optional()
+  ),
+  position: z.preprocess(
+    (val) => (val === "" ? undefined : String(val).trim() === "" ? undefined : val),
+    z.string().min(2, { message: "Cargo deve ter pelo menos 2 caracteres, se informado." }).optional()
+  ),
   email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
-  whatsapp: z.string().min(10, { message: "Whatsapp inválido (mínimo 10 dígitos)." }).regex(/^\+?[1-9]\d{1,14}$/, { message: "Formato de Whatsapp inválido."}),
+  whatsapp: z.preprocess(
+    (val) => (val === "" ? undefined : String(val).trim() === "" ? undefined : val),
+    z.string()
+      .regex(/^\+?[1-9]\d{1,14}$/, { message: "Formato de Whatsapp inválido, se informado."})
+      .optional()
+  ),
 });
 
 type UserDataFormValues = z.infer<typeof userDataSchema>;
@@ -43,7 +57,8 @@ interface UserDataModalProps {
 
 export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataModalProps) {
   const { setUserData } = useUser();
-  const router = useRouter();
+  const { toast } = useToast();
+
 
   const form = useForm<UserDataFormValues>({
     resolver: zodResolver(userDataSchema),
@@ -56,10 +71,40 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
     },
   });
 
-  function onSubmit(data: UserDataFormValues) {
+  async function onSubmit(data: UserDataFormValues) {
     setUserData(data);
-    onFormSubmit(); // Callback to handle navigation or other actions
-    onOpenChange(false); // Close modal
+
+    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+    if (serviceId && templateId && publicKey && templateId !== "YOUR_TEMPLATE_ID_HERE") {
+      try {
+        await emailjs.send(serviceId, templateId, {
+          fullName: data.fullName,
+          company: data.company || "N/A",
+          position: data.position || "N/A",
+          email: data.email,
+          whatsapp: data.whatsapp || "N/A",
+        }, publicKey);
+        console.log('User data sent via EmailJS successfully!');
+      } catch (error) {
+        console.error('Failed to send user data via EmailJS:', error);
+        toast({
+          variant: "destructive",
+          title: "Erro no Envio de Dados",
+          description: "Houve um problema ao tentar enviar seus dados. Por favor, tente novamente mais tarde.",
+        });
+      }
+    } else {
+      console.warn('EmailJS environment variables are not fully configured. Skipping email send.');
+      if (templateId === "YOUR_TEMPLATE_ID_HERE") {
+        console.warn("EmailJS Template ID is set to placeholder 'YOUR_TEMPLATE_ID_HERE'. Email will not be sent.");
+      }
+    }
+    
+    onFormSubmit(); 
+    onOpenChange(false); 
   }
 
   return (
@@ -68,7 +113,7 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
         <DialogHeader>
           <DialogTitle>Seus Dados</DialogTitle>
           <DialogDescription>
-            Por favor, preencha seus dados para iniciar a avaliação.
+            Por favor, preencha seus dados para iniciar a avaliação. Nome e e-mail são obrigatórios.
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>
@@ -78,9 +123,22 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome Completo</FormLabel>
+                  <FormLabel>Nome Completo <span className="text-destructive">*</span></FormLabel>
                   <FormControl>
                     <Input placeholder="Seu nome completo" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>E-mail <span className="text-destructive">*</span></FormLabel>
+                  <FormControl>
+                    <Input type="email" placeholder="seu@email.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -93,7 +151,7 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
                 <FormItem>
                   <FormLabel>Empresa</FormLabel>
                   <FormControl>
-                    <Input placeholder="Nome da sua empresa" {...field} />
+                    <Input placeholder="Nome da sua empresa (opcional)" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -106,20 +164,7 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
                 <FormItem>
                   <FormLabel>Cargo</FormLabel>
                   <FormControl>
-                    <Input placeholder="Seu cargo na empresa" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>E-mail</FormLabel>
-                  <FormControl>
-                    <Input type="email" placeholder="seu@email.com" {...field} />
+                    <Input placeholder="Seu cargo na empresa (opcional)" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -132,7 +177,7 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
                 <FormItem>
                   <FormLabel>Whatsapp</FormLabel>
                   <FormControl>
-                    <Input type="tel" placeholder="+55 (XX) XXXXX-XXXX" {...field} />
+                    <Input type="tel" placeholder="+55 (XX) XXXXX-XXXX (opcional)" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -147,3 +192,4 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
     </Dialog>
   );
 }
+
