@@ -66,7 +66,7 @@ export function TKIQuestionDisplay({
         <div className="text-sm text-muted-foreground text-center mb-1">
           Selecione a frequência que melhor descreve sua atitude:
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-5 gap-2"> {/* Changed from grid-cols-1 sm:grid-cols-5 */}
           {scoreOptions.map((option) => (
             <Button
               key={option.value}
