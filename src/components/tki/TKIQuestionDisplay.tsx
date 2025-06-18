@@ -18,11 +18,11 @@ interface TKIQuestionDisplayProps {
 }
 
 const scoreOptions = [
-  { value: 1, label: "Nunca ou Raramente" },
+  { value: 1, label: <>Nunca ou<br />Raramente</> },
   { value: 2, label: "Ocasionalmente" },
   { value: 3, label: "Frequentemente" },
   { value: 4, label: "Geralmente" },
-  { value: 5, label: "Sempre ou Quase Sempre" },
+  { value: 5, label: <>Sempre ou<br />Quase Sempre</> },
 ];
 
 export function TKIQuestionDisplay({ 
@@ -104,3 +104,4 @@ export function TKIQuestionDisplay({
     </Card>
   );
 }
+
