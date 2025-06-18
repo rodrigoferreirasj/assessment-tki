@@ -34,10 +34,12 @@ export function TKIQuestionDisplay({
   isFirstQuestion,
   initialSelectedValue 
 }: TKIQuestionDisplayProps) {
-  const [selectedValue, setSelectedValue] = useState<number | null>(initialSelectedValue ?? 3);
+  const [selectedValue, setSelectedValue] = useState<number | null>(initialSelectedValue ?? null);
 
   useEffect(() => {
-    setSelectedValue(initialSelectedValue ?? 3); // Default to 3 if no previous answer or if question changes
+    // When the question changes, or initialSelectedValue changes (e.g. navigating back)
+    // set selectedValue to the value from individualAnswers for that question (which might be null)
+    setSelectedValue(initialSelectedValue ?? null);
   }, [question.id, initialSelectedValue]);
 
   const handleSelectScore = (score: number) => {
@@ -72,12 +74,13 @@ export function TKIQuestionDisplay({
               variant={selectedValue === option.value ? "default" : "outline"}
               onClick={() => handleSelectScore(option.value)}
               className={cn(
-                "w-full py-2 px-1 text-xs leading-tight text-center justify-center flex flex-col min-h-[80px]", 
-                selectedValue === option.value ? "ring-2 ring-primary ring-offset-2" : ""
+                "w-full py-2 px-1 text-xs leading-tight text-center justify-start flex flex-col min-h-[70px] sm:min-h-[80px] items-center", 
+                "hover:bg-primary/10 focus:ring-2 focus:ring-primary focus:ring-offset-1",
+                selectedValue === option.value ? "bg-primary text-primary-foreground ring-2 ring-primary ring-offset-2 hover:bg-primary/90" : "bg-background hover:border-primary/70"
               )}
             >
               <span className="font-semibold text-lg block mb-0.5">{option.value}</span>
-              {option.label}
+              <span className="text-xs text-center leading-tight">{option.label}</span>
             </Button>
           ))}
         </div>
@@ -104,4 +107,3 @@ export function TKIQuestionDisplay({
     </Card>
   );
 }
-

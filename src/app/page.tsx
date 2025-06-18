@@ -6,14 +6,15 @@ import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { AppHeader } from "@/components/tki/Header";
-import AppFooter from "@/components/layout/AppFooter"; // Import the new footer
+import AppFooter from "@/components/layout/AppFooter";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Lightbulb, Puzzle } from "lucide-react";
+import { ArrowRight, BarChart3, Lightbulb, Puzzle, Loader2 } from "lucide-react";
 import { UserDataModal } from '@/components/tki/UserDataModal';
 import { cn } from '@/lib/utils';
 
 export default function WelcomePage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false); // New state for loading
   const router = useRouter();
 
   const handleStartAssessment = () => {
@@ -22,8 +23,26 @@ export default function WelcomePage() {
 
   const handleModalSubmit = () => {
     // The modal itself handles setting user data to context
+    setIsModalOpen(false); // Close modal first
+    setIsNavigating(true); // Show loading state
     router.push('/assessment');
   };
+
+  if (isNavigating) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-screen">
+        <AppHeader />
+        <main className="flex-grow container mx-auto px-4 py-8 md:py-12 flex flex-col items-center justify-center text-center">
+          <Loader2 className="h-12 w-12 animate-spin text-primary mb-4" />
+          <p className="text-xl text-foreground/80">Carregando avaliação...</p>
+          <p className="text-sm text-foreground/60 mt-2">Por favor, aguarde um momento.</p>
+        </main>
+        <div className="mt-auto w-full">
+          <AppFooter />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -82,13 +101,19 @@ export default function WelcomePage() {
             </CardContent>
           </Card>
         </section>
-        <div className="mt-auto w-full pt-12"> {/* Ensure footer is pushed down */}
+        <div className="mt-auto w-full pt-12">
             <AppFooter showTKIBasis={true} />
         </div>
       </main>
       <UserDataModal 
         isOpen={isModalOpen} 
-        onOpenChange={setIsModalOpen}
+        onOpenChange={(isOpen) => {
+            if (!isOpen && !isNavigating) { // Prevent closing modal if navigating
+                 setIsModalOpen(false);
+            } else if (isOpen) {
+                 setIsModalOpen(true);
+            }
+        }}
         onFormSubmit={handleModalSubmit}
       />
     </>

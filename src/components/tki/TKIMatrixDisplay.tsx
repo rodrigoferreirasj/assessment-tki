@@ -11,15 +11,15 @@ interface TKIMatrixDisplayProps {
 }
 
 // Define constants for graph layout to ensure consistency
-const GRAPH_AREA_TOP_OFFSET = 80; // Space above the graph boxes for labels/padding
-const GRAPH_AREA_LEFT_OFFSET = 100; // Space to the left of graph boxes for labels/padding
-const GRAPH_BOXES_WIDTH = 400; // Total width of the 2x2 grid of boxes
-const GRAPH_BOXES_HEIGHT = 450; // Total height of the 3 rows of boxes
-const BOX_WIDTH = GRAPH_BOXES_WIDTH / 2; // 200px
-const BOX_HEIGHT = GRAPH_BOXES_HEIGHT / 3; // 150px
+const GRAPH_AREA_TOP_OFFSET = 80; 
+const GRAPH_AREA_LEFT_OFFSET = 100; 
+const GRAPH_BOXES_WIDTH = 400; 
+const GRAPH_BOXES_HEIGHT = 450; 
+const BOX_WIDTH = GRAPH_BOXES_WIDTH / 2; 
+const BOX_HEIGHT = GRAPH_BOXES_HEIGHT / 3; 
 
-const AXIS_LABEL_OFFSET_MAJOR = 60; // How far the main axis titles (Assertiveness, Cooperativeness) are from the graph
-const AXIS_LABEL_OFFSET_MINOR = 30; // How far the minor axis titles (Assertive, Uncooperative) are from the graph
+const AXIS_LABEL_OFFSET_MAJOR = 60; 
+const AXIS_LABEL_OFFSET_MINOR = 30; 
 
 export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
   const totalAchievedScore = Object.values(scores).reduce((sum, score) => sum + score, 0);
@@ -106,7 +106,7 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
             }}
         >
           
-          {/* Y-Axis Labels */}
+          {/* Y-Axis Labels (Vertical) */}
           <div 
             className="absolute transform -translate-y-1/2 -rotate-90 whitespace-nowrap origin-center text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
             style={{ 
@@ -135,12 +135,12 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
             UNASSERTIVE
           </div>
 
-          {/* X-Axis Labels */}
+          {/* X-Axis Labels (Horizontal) - Moved 50px left */}
           <div 
             className="absolute -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
             style={{ 
               top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MAJOR - 10}px`, 
-              left: `${GRAPH_AREA_LEFT_OFFSET + GRAPH_BOXES_WIDTH / 2 - 50}px`
+              left: `${GRAPH_AREA_LEFT_OFFSET + GRAPH_BOXES_WIDTH / 2 - 100}px` // Adjusted: -50 original, -50 new = -100
             }}
           >
             COOPERATIVENESS
@@ -149,7 +149,7 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
             className="absolute -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
             style={{ 
               top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MINOR - 5}px`, 
-              left: `${GRAPH_AREA_LEFT_OFFSET + BOX_WIDTH / 2 - 50}px`
+              left: `${GRAPH_AREA_LEFT_OFFSET + BOX_WIDTH / 2 - 100}px` // Adjusted: -50 original, -50 new = -100
             }}
           >
             UNCOOPERATIVE
@@ -158,7 +158,7 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
             className="absolute -translate-x-1/2 whitespace-nowrap text-xs font-semibold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
             style={{ 
               top: `${GRAPH_AREA_TOP_OFFSET + GRAPH_BOXES_HEIGHT + AXIS_LABEL_OFFSET_MINOR - 5}px`, 
-              left: `${GRAPH_AREA_LEFT_OFFSET + BOX_WIDTH + BOX_WIDTH / 2 - 50}px`
+              left: `${GRAPH_AREA_LEFT_OFFSET + BOX_WIDTH + BOX_WIDTH / 2 - 100}px` // Adjusted: -50 original, -50 new = -100
             }}
           >
             COOPERATIVE
