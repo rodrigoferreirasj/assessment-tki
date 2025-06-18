@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { TKI_QUESTIONS, INITIAL_SCORES, type TKIScores, type TKIProfileKey } from '@/lib/tki-definitions';
+import { TKI_QUESTIONS, INITIAL_SCORES, type TKIScores, TKI_MODES, type TKIProfileKey } from '@/lib/tki-definitions';
 import { TKIQuestionDisplay } from './TKIQuestionDisplay';
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
@@ -12,24 +12,22 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 export function AssessmentFlow() {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [scores, setScores] = useState<TKIScores>(INITIAL_SCORES);
   const [startTime, setStartTime] = useState<number | null>(null);
   const router = useRouter();
+
+  // Initialize individualAnswers with null or a value indicating "not answered"
+  const [individualAnswers, setIndividualAnswers] = useState<(number | null)[]>(
+    Array(TKI_QUESTIONS.length).fill(null)
+  );
 
   useEffect(() => {
     setStartTime(Date.now());
   }, []);
 
   const handleAnswer = (chosenScore: number) => {
-    const currentQuestion = TKI_QUESTIONS[currentQuestionIndex];
-    const modeToUpdate = currentQuestion.mode;
-
-    const newScores = {
-      ...scores,
-      [modeToUpdate]: scores[modeToUpdate] + chosenScore,
-    };
-    
-    setScores(newScores);
+    const newAnswers = [...individualAnswers];
+    newAnswers[currentQuestionIndex] = chosenScore;
+    setIndividualAnswers(newAnswers);
 
     if (currentQuestionIndex < TKI_QUESTIONS.length - 1) {
       setCurrentQuestionIndex(prevIndex => prevIndex + 1);
@@ -38,13 +36,32 @@ export function AssessmentFlow() {
       const endTime = Date.now();
       const duration = startTime ? Math.round((endTime - startTime) / 1000) : 0; // duration in seconds
       
+      // Calculate final scores based on all individual answers
+      const finalScores: TKIScores = TKI_MODES.reduce((acc, mode) => {
+        acc[mode.key] = 0;
+        return acc;
+      }, {} as TKIScores);
+
+      TKI_QUESTIONS.forEach((q, index) => {
+        const answerValue = newAnswers[index];
+        if (answerValue !== null) { // Only count answered questions
+          finalScores[q.mode] += answerValue;
+        }
+      });
+      
       const finalQueryParams = new URLSearchParams();
-      for (const key in newScores) {
-        finalQueryParams.append(key, (newScores[key as TKIProfileKey]).toString());
+      for (const key in finalScores) {
+        finalQueryParams.append(key, (finalScores[key as TKIProfileKey]).toString());
       }
       finalQueryParams.append('duration', duration.toString());
 
       router.push(`/results?${finalQueryParams.toString()}`);
+    }
+  };
+
+  const handleGoBack = () => {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex(prevIndex => prevIndex - 1);
     }
   };
 
@@ -93,7 +110,12 @@ export function AssessmentFlow() {
         questionNumber={currentQuestionIndex + 1}
         totalQuestions={TKI_QUESTIONS.length}
         onAnswer={handleAnswer}
+        onGoBack={handleGoBack}
+        isFirstQuestion={currentQuestionIndex === 0}
+        initialSelectedValue={individualAnswers[currentQuestionIndex]}
       />
     </div>
   );
 }
+
+    
