@@ -1,25 +1,78 @@
 
-'use client'; // Required for window.print and Suspense interaction with searchParams
+'use client'; 
 
 import { AppHeader } from "@/components/tki/Header";
 import { TKIMatrixDisplay } from "@/components/tki/TKIMatrixDisplay";
 import { TKIInsightsDisplay } from "@/components/tki/TKIInsightsDisplay";
-import type { TKIScores } from "@/lib/tki-definitions";
+import type { TKIScores, TKIProfileKey } from "@/lib/tki-definitions";
 import { TKI_MODES } from "@/lib/tki-definitions";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { Loader2, ArrowLeft, RefreshCw, Printer } from "lucide-react";
-import { useSearchParams } from 'next/navigation'; // Import useSearchParams
-import AppFooter from "@/components/layout/AppFooter"; // Import the new footer
-import { cn } from "@/lib/utils";
+import { useSearchParams } from 'next/navigation';
+import AppFooter from "@/components/layout/AppFooter";
+import { useUser } from "@/contexts/UserContext";
+import emailjs from '@emailjs/browser';
+import { useToast } from "@/hooks/use-toast";
+
+// Helper function to generate the summary block for the email
+const generateAssessmentSummaryBlock = (scores: TKIScores): string => {
+  const rawScoresValues = Object.values(scores);
+  const maxRawScore = Math.max(...rawScoresValues);
+  const totalAchievedScore = rawScoresValues.reduce((sum, score) => sum + score, 0);
+
+  const dominantModes = TKI_MODES.filter(mode => scores[mode.key] === maxRawScore && maxRawScore > 0);
+
+  if (dominantModes.length === 0) {
+    return "Resumo do Diagnóstico: Nenhum estilo dominante foi identificado.";
+  }
+
+  let summary = "=== RESUMO DO DIAGNÓSTICO ===\n";
+  summary += "Estilo(s) Dominante(s) Identificado(s):\n\n";
+
+  dominantModes.forEach(mode => {
+    const percentage = totalAchievedScore > 0 ? Math.round((scores[mode.key] / totalAchievedScore) * 100) : 0;
+    summary += `* ${mode.label}:\n`;
+    summary += `  - Percentual do Perfil: ${percentage}%\n`;
+    summary += `  - Pontuação Bruta: ${scores[mode.key]}\n`;
+    summary += `  - Lema: "${mode.lema}"\n\n`;
+  });
+
+  return summary;
+};
+
+
+// Helper function to generate the details block for the email
+const generateAssessmentDetailsBlock = (scores: TKIScores): string => {
+  const rawScoresValues = Object.values(scores);
+  const totalAchievedScore = rawScoresValues.reduce((sum, score) => sum + score, 0);
+
+  let details = "=== DETALHAMENTO DO PERFIL ===\n";
+  details += "Análise de todos os cinco estilos de conflito:\n\n";
+
+  TKI_MODES.forEach(mode => {
+    const percentage = totalAchievedScore > 0 ? Math.round((scores[mode.key] / totalAchievedScore) * 100) : 0;
+    details += `--- ${mode.label.toUpperCase()} ---\n`;
+    details += `Percentual no seu Perfil: ${percentage}% (Pontuação: ${scores[mode.key]})\n\n`;
+    details += `Descrição: ${mode.description}\n\n`;
+    details += `Quando é Útil: ${mode.quandoUtil}\n\n`;
+    details += `Quando pode ser Prejudicial: ${mode.quandoPrejudicial}\n\n`;
+  });
+
+  return details;
+};
+
 
 // This is a Client Component that uses the searchParams
 function ResultsContentWrapper() {
-  const searchParams = useSearchParams(); // Hook to access search params
+  const searchParams = useSearchParams();
+  const { userData } = useUser();
+  const { toast } = useToast();
+  const emailSentRef = useRef(false);
 
   const scores: TKIScores = TKI_MODES.reduce((acc, mode) => {
-    const scoreParam = searchParams.get(mode.key); // Use .get() method
+    const scoreParam = searchParams.get(mode.key);
     acc[mode.key] = typeof scoreParam === 'string' ? parseInt(scoreParam, 10) : 0;
     return acc;
   }, {} as TKIScores);
@@ -27,8 +80,59 @@ function ResultsContentWrapper() {
   const durationParam = searchParams.get('duration');
   const duration = durationParam ? parseInt(durationParam, 10) : null;
 
-  // Validate scores
   const isValid = TKI_MODES.every(mode => typeof scores[mode.key] === 'number' && !isNaN(scores[mode.key]));
+
+  useEffect(() => {
+    if (isValid && userData && !emailSentRef.current) {
+      emailSentRef.current = true; // Prevents sending email multiple times
+
+      const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
+      const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
+      const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+      
+      if (serviceId && templateId && publicKey && templateId !== "YOUR_TEMPLATE_ID_HERE") {
+          const dominantModes = TKI_MODES.filter(mode => scores[mode.key] === Math.max(...Object.values(scores)));
+
+          const templateParams = {
+            user_origem: "TKI Insights App",
+            user_name: userData.fullName,
+            user_position: userData.position || "Não informado",
+            user_company: userData.company || "Não informada",
+            user_email: userData.email,
+            user_whatsapp: userData.whatsapp || "Não informado",
+            assessment_name: "Inventário de Estilos de Conflito (IEC-50)",
+            assessment_version: "1.0",
+            timestamp: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' }),
+            assessment_summary_block: generateAssessmentSummaryBlock(scores),
+            assessment_details_block: generateAssessmentDetailsBlock(scores),
+            assessment_tags: dominantModes.map(m => m.label).join(', '),
+          };
+
+          emailjs.send(serviceId, templateId, templateParams, publicKey)
+            .then((response) => {
+              console.log('SUCCESS!', response.status, response.text);
+              toast({
+                title: "Resultados Enviados",
+                description: "Uma cópia dos seus resultados foi enviada para o administrador.",
+              });
+            })
+            .catch((err) => {
+              console.error('FAILED...', err);
+              toast({
+                variant: "destructive",
+                title: "Erro ao Enviar Resultados",
+                description: "Não foi possível enviar a cópia dos resultados. Você ainda pode visualizá-los e imprimi-los.",
+              });
+            });
+      } else {
+        console.warn("EmailJS not configured. Skipping email send.");
+         if (templateId === "YOUR_TEMPLATE_ID_HERE") {
+             console.warn("EmailJS Template ID is a placeholder. Email will not be sent.");
+         }
+      }
+    }
+  }, [isValid, userData, scores, toast]);
+
 
   if (!isValid) {
     return (

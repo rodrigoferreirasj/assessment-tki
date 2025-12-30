@@ -22,11 +22,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { useUser, type UserData } from "@/contexts/UserContext";
-import { useRouter } from "next/navigation";
-import emailjs from '@emailjs/browser';
-import { useToast } from "@/hooks/use-toast";
-
+import { useUser } from "@/contexts/UserContext";
 
 const userDataSchema = z.object({
   fullName: z.string().min(3, { message: "Nome completo é obrigatório (mínimo 3 caracteres)." }),
@@ -57,8 +53,6 @@ interface UserDataModalProps {
 
 export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataModalProps) {
   const { setUserData } = useUser();
-  const { toast } = useToast();
-
 
   const form = useForm<UserDataFormValues>({
     resolver: zodResolver(userDataSchema),
@@ -71,37 +65,19 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
     },
   });
 
-  async function onSubmit(data: UserDataFormValues) {
-    setUserData(data);
-
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
-
-    if (serviceId && templateId && publicKey && templateId !== "YOUR_TEMPLATE_ID_HERE") {
-      try {
-        await emailjs.send(serviceId, templateId, {
-          fullName: data.fullName,
-          company: data.company || "N/A",
-          position: data.position || "N/A",
-          email: data.email,
-          whatsapp: data.whatsapp || "N/A",
-        }, publicKey);
-        console.log('User data sent via EmailJS successfully!');
-      } catch (error) {
-        console.error('Failed to send user data via EmailJS:', error);
-        toast({
-          variant: "destructive",
-          title: "Erro no Envio de Dados",
-          description: "Houve um problema ao tentar enviar seus dados. Por favor, tente novamente mais tarde.",
-        });
-      }
-    } else {
-      console.warn('EmailJS environment variables are not fully configured. Skipping email send.');
-      if (templateId === "YOUR_TEMPLATE_ID_HERE") {
-        console.warn("EmailJS Template ID is set to placeholder 'YOUR_TEMPLATE_ID_HERE'. Email will not be sent.");
-      }
-    }
+  function onSubmit(data: UserDataFormValues) {
+    // Ensure optional fields that are empty strings become 'N/A' or similar for context/display
+    const formattedData = {
+        fullName: data.fullName,
+        email: data.email,
+        company: data.company || "", // Pass empty string to context, will be handled in email
+        position: data.position || "",
+        whatsapp: data.whatsapp || "",
+    };
+    setUserData(formattedData);
+    
+    // EmailJS logic is now moved to the results page.
+    console.log("User data saved to context. Navigating to assessment.");
     
     onFormSubmit(); 
     onOpenChange(false); 
@@ -192,4 +168,3 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
     </Dialog>
   );
 }
-
