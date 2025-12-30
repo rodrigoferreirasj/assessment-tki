@@ -90,7 +90,17 @@ function ResultsContentWrapper() {
       const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
       const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
       
-      if (serviceId && templateId && publicKey && templateId !== "YOUR_TEMPLATE_ID_HERE") {
+      if (serviceId && templateId && publicKey) {
+          if (templateId === "YOUR_TEMPLATE_ID_HERE") {
+              console.warn("EmailJS Template ID is a placeholder. Email will not be sent. Please update it in your .env file.");
+              toast({
+                variant: "destructive",
+                title: "Configuração de E-mail Incompleta",
+                description: "O Template ID do EmailJS não foi configurado. O e-mail de resultados não pôde ser enviado.",
+              });
+              return;
+          }
+
           const dominantModes = TKI_MODES.filter(mode => scores[mode.key] === Math.max(...Object.values(scores)));
 
           const templateParams = {
@@ -125,10 +135,12 @@ function ResultsContentWrapper() {
               });
             });
       } else {
-        console.warn("EmailJS not configured. Skipping email send.");
-         if (templateId === "YOUR_TEMPLATE_ID_HERE") {
-             console.warn("EmailJS Template ID is a placeholder. Email will not be sent.");
-         }
+        console.warn("EmailJS environment variables are not fully configured. Skipping email send.");
+        toast({
+            variant: "destructive",
+            title: "Configuração de E-mail Faltando",
+            description: "As credenciais do EmailJS não estão configuradas no ambiente. O e-mail não foi enviado.",
+        });
       }
     }
   }, [isValid, userData, scores, toast]);
