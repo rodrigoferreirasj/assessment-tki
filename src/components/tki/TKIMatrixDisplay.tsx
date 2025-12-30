@@ -135,7 +135,7 @@ export function TKIMatrixDisplay({ scores }: TKIMatrixDisplayProps) {
             UNASSERTIVE
           </div>
 
-          {/* X-Axis Labels (Horizontal) - Returned to original center, effectively 100px right from previous state */}
+          {/* X-Axis Labels (Horizontal) - Moved 100px right from the far-left position */}
           <div 
             className="absolute -translate-x-1/2 whitespace-nowrap text-sm font-bold text-muted-foreground select-none TKIMatrixDisplay__AxisLabel"
             style={{ 
