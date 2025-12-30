@@ -38,7 +38,7 @@ const userDataSchema = z.object({
   whatsapp: z.preprocess(
     (val) => (val === "" ? undefined : String(val).trim() === "" ? undefined : val),
     z.string()
-      .regex(/^\+?[1-9]\d{1,14}$/, { message: "Formato de Whatsapp inválido, se informado."})
+      .regex(/^(?:\+[\d\s.-]+)?(?:\(?\d{2}\)?\s?)?\d{4,5}[-.\s]?\d{4}$/, { message: "Formato de Whatsapp inválido, se informado."})
       .optional()
   ),
 });
@@ -64,6 +64,39 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
       whatsapp: "",
     },
   });
+
+  const handleWhatsAppChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let value = e.target.value;
+
+    // Don't format if it's an international number
+    if (value.startsWith('+')) {
+      form.setValue('whatsapp', value);
+      return;
+    }
+
+    // Apply Brazilian phone mask
+    value = value.replace(/\D/g, ''); // Remove all non-digits
+    if (value.length > 11) {
+        value = value.substring(0, 11);
+    }
+    
+    if (value.length > 2) {
+      value = `(${value.substring(0, 2)}) ${value.substring(2)}`;
+    }
+    if (value.length > 9) {
+      // Handles (XX) XXXXX-XXXX or (XX) XXXX-XXXX
+      const nonDigitPart = value.substring(0, 5);
+      const firstPart = value.substring(5, value.length);
+      const hyphenIndex = value.length === 11 ? 10 : 9; // 9 for 8-digit, 10 for 9-digit
+      
+      if (firstPart.length > 4) {
+         value = `${nonDigitPart} ${firstPart.substring(0, firstPart.length - 4)}-${firstPart.substring(firstPart.length-4)}`;
+      }
+    }
+    
+    form.setValue('whatsapp', value);
+  };
+
 
   function onSubmit(data: UserDataFormValues) {
     // Ensure optional fields that are empty strings become 'N/A' or similar for context/display
@@ -127,7 +160,7 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
                 <FormItem>
                   <FormLabel>Empresa</FormLabel>
                   <FormControl>
-                    <Input placeholder="Nome da sua empresa (opcional)" {...field} />
+                    <Input placeholder="Sua empresa (opcional)" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -140,7 +173,7 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
                 <FormItem>
                   <FormLabel>Cargo</FormLabel>
                   <FormControl>
-                    <Input placeholder="Seu cargo na empresa (opcional)" {...field} />
+                    <Input placeholder="Seu cargo (opcional)" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -153,7 +186,12 @@ export function UserDataModal({ isOpen, onOpenChange, onFormSubmit }: UserDataMo
                 <FormItem>
                   <FormLabel>Whatsapp</FormLabel>
                   <FormControl>
-                    <Input type="tel" placeholder="+55 (XX) XXXXX-XXXX (opcional)" {...field} />
+                    <Input 
+                      type="tel" 
+                      placeholder="(XX) XXXXX-XXXX (opcional)" 
+                      {...field} 
+                      onChange={handleWhatsAppChange}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
