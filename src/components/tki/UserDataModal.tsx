@@ -37,9 +37,7 @@ const userDataSchema = z.object({
   email: z.string().email({ message: "Por favor, insira um e-mail válido." }),
   whatsapp: z.preprocess(
     (val) => (val === "" ? undefined : String(val).trim() === "" ? undefined : val),
-    z.string()
-      .regex(/^(?:\+[\d\s.-]+)?(?:\(?\d{2}\)?\s?)?\d{4,5}[-.\s]?\d{4}$/, { message: "Formato de Whatsapp inválido, se informado."})
-      .optional()
+    z.string().optional()
   ),
 });
 
